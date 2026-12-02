@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol8 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol10 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -217,7 +217,7 @@ function barTick(){var b=$('#storyBar').children[si];if(!b||$('#story').hidden)r
 function showStory(i){
   if(i<0)i=0;if(i>=ST.length){requestClose('story');return}
   si=i;var s=ST[i],tok=++stTok;clearTimeout(stFb);stHold=false;
-  $('#storyBg').style.backgroundImage='url('+A+'st-'+s[0]+'.webp)';
+  $('#storyBg').style.backgroundImage='url('+A+'st-'+(s[0]==='blueprint'?'together':s[0])+'.webp)';  // 1번(설계도)만 어두워서 10번(함께) 배경을 빌려 씀
   $('#storyBar').innerHTML=ST.map(function(_,k){return '<i class="'+(k<i?'done':'')+'"><b></b></i>'}).join('');
   var last=i===ST.length-1,n=('0'+(i+1)).slice(-2);
   $('#storyCard').innerHTML='<div class="sc-top"><span>EPISODE '+n+'</span><em>'+n+' / '+ST.length+'</em></div><h3>'+esc(s[1])+'</h3><p class="sc-body">'+esc(STBody[s[0]]||'').replace(/\n/g,'<br>')+'</p><p class="sc-fact">'+esc(s[2])+'</p><div class="sc-nav"><button data-sp'+(i?'':' disabled')+'>‹ '+STU.prev+'</button><button data-sn class="nx">'+(last?STU.last:STU.next)+' ›</button></div>';

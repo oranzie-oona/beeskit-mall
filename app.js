@@ -74,27 +74,28 @@ $('#s1Card').addEventListener('click',function(){showProduct('s1')});
 
 /* ---------- stories ---------- */
 var ST=[
- ['p-room','비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],
- ['p-message','메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],
- ['p-theme','테마곡','오렌지링, 비스킷의 첫 노래'],
- ['p-blueprint','설계도','오직 33대를 위해 그린 선'],
- ['p-factory','공방','금형 없이 한 대씩'],
- ['p-gift','선물','상자를 여는 순간을 위해'],
- ['p-xmas','크리스마스','12월 25일, 첫 비스킷이 출발해요'],
- ['p-delivery','배송','동작 시험을 통과한 비스킷만'],
- ['p-together','함께','33명의 주인과 33대의 비스킷']
+ ['blueprint','설계도','오직 33대를 위해 그린 선'],
+ ['xmas','크리스마스','12월 25일, 첫 비스킷이 출발해요'],
+ ['gift','선물','상자를 여는 순간을 위해'],
+ ['delivery','배송','동작 시험을 통과한 비스킷만'],
+ ['theme','테마곡','오렌지링, 비스킷의 첫 노래'],
+ ['message','메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],
+ ['room','비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],
+ ['factory','공방','금형 없이 한 대씩'],
+ ['letter','편지','크리스마스에 열리는 편지'],
+ ['together','함께','33명의 주인과 33대의 비스킷']
 ];
-var seen=store.get('seen',[]);
-function renderStories(){$('#stories').innerHTML=ST.map(function(s,i){return '<button class="st'+(seen.indexOf(i)>=0?' seen':'')+'" data-st="'+i+'"><i><img src="'+A+s[0]+'-s.webp" alt="" loading="lazy"></i><span>'+s[1]+'</span></button>'}).join('')}
+var seen=store.get('seen2',[]);
+function renderStories(){$('#stories').innerHTML=ST.map(function(s,i){return '<button class="st'+(seen.indexOf(i)>=0?' seen':'')+'" data-st="'+i+'"><i><img src="'+A+'st-'+s[0]+'.webp" alt="" loading="lazy"></i><span>'+s[1]+'</span></button>'}).join('')}
 renderStories();
 var si=0,stT;
 function showStory(i){
   if(i<0)i=0;if(i>=ST.length)return closeStory();
   si=i;var s=ST[i];
-  $('#storyImg').src=A+s[0]+'.webp';
+  $('#storyImg').src=A+'p-'+s[0]+'.webp';
   $('#storyCap').innerHTML='<b>'+s[1]+'</b><span>'+s[2]+'</span>';
   $('#storyBar').innerHTML=ST.map(function(_,k){return '<i class="'+(k<i?'done':k===i?'cur':'')+'"><b></b></i>'}).join('');
-  if(seen.indexOf(i)<0){seen.push(i);store.set('seen',seen)}
+  if(seen.indexOf(i)<0){seen.push(i);store.set('seen2',seen)}
   clearTimeout(stT);stT=setTimeout(function(){showStory(si+1)},5000);
 }
 function closeStory(){clearTimeout(stT);$('#story').hidden=true;document.body.style.overflow='';renderStories()}
@@ -137,7 +138,7 @@ $('#vizX').addEventListener('click',function(){vid.pause();$('#viz').hidden=true
 
 /* ---------- chat ---------- */
 function now(){var d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)}
-var AV='<div class="avatar"><img src="'+A+'avatar.webp" alt=""></div>';
+var AV='<div class="avatar"><img src="'+A+'c-front.webp" alt=""></div>';
 var SCRIPT=[
  {t:'text',v:'안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.'},
  {t:'img',v:'p-room-s'},
@@ -214,7 +215,7 @@ if(hist&&hist.length){var l=hist.filter(function(m){return !m.me&&m.t==='text'})
 /* ---------- call: Hold ---------- */
 $$('[data-call]').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.call==='video';
-  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'avatar.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>지금은 '+(v?'영상':'음성')+' 통화 연결을 준비 중이에요.<br>비스킷이 곧 전화를 받을 수 있게 될 거예요.</p><button class="end" data-close aria-label="끊기"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
+  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>지금은 '+(v?'영상':'음성')+' 통화 연결을 준비 중이에요.<br>비스킷이 곧 전화를 받을 수 있게 될 거예요.</p><button class="end" data-close aria-label="끊기"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
 })});
 
 /* ---------- cheer ---------- */
@@ -228,30 +229,36 @@ $('#cheerBtn').addEventListener('click',function(e){
   document.body.appendChild(h);setTimeout(function(){h.remove()},1000);
 });
 
-/* ---------- intro ---------- */
+/* ---------- splash ---------- */
 (function(){
-  var it=$('#intro');if(!it)return;
-  if(store.get('intro',0)){it.remove();return}
-  document.body.style.overflow='hidden';
-  // [위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 출발 방향을 반대로 두어 서로 엇갈리며 자리 잡음
+  var sp=$('#splash');if(!sp)return;
+  var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(function(){sp.remove()},550);setTimeout(function(){window.__heroGo&&window.__heroGo()},150)}
+  var t0=Date.now();
+  window.addEventListener('load',function(){setTimeout(hide,Math.max(0,1100-(Date.now()-t0)))});
+  setTimeout(hide,2600);sp.addEventListener('click',hide);
+})();
+
+/* ---------- hero stage ---------- */
+(function(){
+  var st=$('#heroStage');if(!st)return;
+  // [아이템, 위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 반대편에서 출발해 서로 엇갈리며 자리 잡음
   var L=[
-   ['poster',20,22,27,-8,'300px','-60px','24deg',.05],
-   ['tee',80,18,28,8,'-300px','90px','-30deg',.15],
-   ['hood',17,58,28,-7,'300px','-140px','28deg',.25],
-   ['mug',84,52,22,6,'-300px','-120px','-24deg',.35],
-   ['key',28,86,14,12,'240px','-200px','40deg',.45],
-   ['sticker',74,84,19,-10,'-240px','-180px','-36deg',.55]
+   ['poster',16,30,20,-8,'300px','-40px','24deg',.25],
+   ['tee',84,25,21,8,'-300px','80px','-30deg',.35],
+   ['hood',15,74,21,-7,'300px','-120px','28deg',.45],
+   ['mug',86,70,17,6,'-300px','-100px','-24deg',.55],
+   ['key',30,92,10,12,'220px','-160px','40deg',.65],
+   ['sticker',70,93,14,-10,'-220px','-150px','-36deg',.75]
   ];
   var h='';
   L.forEach(function(x){
-    var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]==='tee'?'tee':x[0]]('c');
+    var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]]('c');
     h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s">'+inner+'</div>';
   });
-  h+='<div class="it main" style="left:50%;top:46%;width:32%;--r:0deg;--fx:0px;--fy:260px;--fr:0deg;--d:.6s"><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
-  $('#introStage').innerHTML=h;
-  var done=false,t1=setTimeout(function(){it.classList.add('lit')},1850),t2=setTimeout(close,4300);
-  function close(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);store.set('intro',1);it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.remove()},700)}
-  it.addEventListener('click',close);
+  h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
+  st.innerHTML=h;
+  window.__heroGo=function(){var hr=$('.hero');if(hr.classList.contains('go'))return;hr.classList.add('go');setTimeout(function(){hr.classList.add('lit')},2100)};
+  if(!$('#splash'))window.__heroGo();
 })();
 
 /* ---------- esc / hash ---------- */

@@ -15,19 +15,20 @@
 <link rel="icon" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="image" href="/assets/p-arch.webp">
+<link rel="preload" as="image" href="/assets/splash-art.webp">
+<link rel="preload" as="image" href="/assets/c-main.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
-<div class="intro" id="intro" aria-label="BEESKIT 메신저몰"><div class="intro-stage" id="introStage"></div><div class="intro-copy"><b>BEESKIT <span>메신저몰</span></b><small>오렌지의 첫 번째 로봇 · 오직 33대</small></div><span class="intro-skip">화면을 누르면 입장해요</span></div>
+<div class="splash" id="splash" aria-hidden="true"><img src="/assets/splash-art.webp" alt=""></div>
 <div class="shell" id="shell">
 
 <!-- ============ HOME ============ -->
 <section class="view on" id="v-home" aria-label="홈">
   <header class="hero">
-    <img class="hero-img" src="/assets/p-arch.webp" alt="오렌지링 아치 아래에 선 비스킷">
+    <div class="hero-stage" id="heroStage" aria-label="비스킷과 굿즈"></div>
     <div class="hero-shade"></div>
     <div class="topbar">
       <span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V8l4.5 4L12 6l3.5 6L20 8v9z"/></svg>BEESKIT</span>
@@ -44,7 +45,7 @@
   </header>
 
   <div class="profile">
-    <div class="avatar"><img src="/assets/avatar.webp" alt=""></div>
+    <div class="avatar"><img src="/assets/c-front.webp" alt=""></div>
     <div class="pf-txt">
       <b>BEESKIT <svg class="verify" viewBox="0 0 24 24" aria-label="공식"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.4z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#120d0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
       <span>@beeskit · 테이블 위의 작은 동반자</span>
@@ -92,7 +93,7 @@
 <section class="view" id="v-msg" aria-label="메시지">
   <div class="list-head"><h2>메시지</h2></div>
   <button class="room-item" id="openRoom">
-    <div class="avatar sm"><img src="/assets/avatar.webp" alt=""></div>
+    <div class="avatar sm"><img src="/assets/c-front.webp" alt=""></div>
     <div class="ri-txt"><b>비스킷</b><span id="lastLine">테마곡 들어 봤어? 오렌지링!</span></div>
     <div class="ri-meta"><span id="lastTime">방금</span><i class="badge" id="unread">3</i></div>
   </button>
@@ -108,7 +109,7 @@
 <section class="room" id="room" aria-label="비스킷과의 대화" hidden>
   <header class="room-head">
     <button class="ic-btn" id="roomBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="avatar xs"><img src="/assets/avatar.webp" alt=""></div>
+    <div class="avatar xs"><img src="/assets/c-front.webp" alt=""></div>
     <div class="rh-txt"><b>비스킷</b><span><i class="live"></i>지금 활동 중</span></div>
     <button class="ic-btn" data-call="voice" aria-label="음성 통화"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button>
     <button class="ic-btn" data-call="video" aria-label="영상 통화"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>

@@ -387,3 +387,8 @@ html[lang=ja] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
 /* Vol6 · 히어로 굿즈 둥둥 */
 .hero.lit .it:not(.main){animation:itfly 1.3s var(--ease) var(--d) both,bob var(--fd) ease-in-out var(--fdl) infinite}
 @keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 var(--fa);rotate:var(--fz)}}
+
+/* Vol8 · 미니 플레이어 닫기 + 가림 방지 */
+.mini .mini-x{width:30px;height:30px;margin-left:-4px;color:var(--mu)}
+.mini .mini-x svg{width:17px;height:17px}
+body.has-mini .shell{padding-bottom:calc(136px + var(--sb))}

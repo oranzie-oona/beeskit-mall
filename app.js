@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol7 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol8 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -34,6 +34,7 @@ function dropLayer(name){ // 기록은 그대로 두고 화면만 정리(다음 
 }
 window.addEventListener('popstate',function(e){
   if(layers.length){var x=layers.pop();x.close();lockScroll();return}
+  if(miniHist){miniHist=false;if(au.paused&&!$('#mini').hidden){stopMini();return}}
   var t=(e.state&&e.state.t)||'home';go(t,'pop');
 });
 
@@ -48,7 +49,7 @@ function go(v,mode){
   try{
     if(mode==='pop'){}
     else if(mode==='replace')history.replaceState({t:v},'',url);
-    else history.pushState({t:v},'',url);
+    else{history.pushState({t:v},'',url);miniHist=false;updMini()}
   }catch(e){}
 }
 document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
@@ -301,8 +302,12 @@ au.addEventListener('timeupdate',function(){if(dragging)return;seek.value=au.cur
 function paint(){seek.style.setProperty('--p',(seek.value/(seek.max||177)*100)+'%')}
 seek.addEventListener('input',function(){dragging=true;paint();$('#tCur').textContent=fmt(+seek.value)});
 seek.addEventListener('change',function(){au.currentTime=+seek.value;dragging=false});
-function updMini(){var m=$('#mini');m.hidden=!(au.currentTime>0&&cur!=='theme')}
-$('#mini').addEventListener('click',function(e){if(e.target.closest('#miniIc')){toggle();return}go('theme')});
+var miniHist=false;
+function updMini(){var m=$('#mini'),on=au.currentTime>0&&cur!=='theme';m.hidden=!on;document.body.classList.toggle('has-mini',on);
+  // 멈춘 상태로 떠 있으면 뒤로가기 한 번에 먼저 닫히도록 기록 한 칸을 둠(재생 중이면 그대로 두고 계속 듣기)
+  if(on&&au.paused&&!miniHist)setTimeout(function(){if(!$('#mini').hidden&&au.paused&&!miniHist&&!layers.length){miniHist=true;try{history.pushState({t:cur,mini:1},'')}catch(e){}}},0)}
+function stopMini(){au.currentTime=0;au.pause();updMini()}
+$('#mini').addEventListener('click',function(e){if(e.target.closest('#miniX')){if(miniHist)history.back();else stopMini();return}if(e.target.closest('#miniIc')){toggle();return}go('theme')});
 
 /* ---------- visualizer ---------- */
 var vid=$('#vid');

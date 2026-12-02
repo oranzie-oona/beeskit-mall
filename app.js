@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol6 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol7 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -54,7 +54,7 @@ function go(v,mode){
 document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
 
 /* ---------- product mockups (SVG) ---------- */
-function bot(x,y,w){return '<image href="'+A+'c-front.webp" x="'+x+'" y="'+y+'" width="'+w+'" height="'+(w*1.25)+'" preserveAspectRatio="xMidYMid meet"/>'}
+function bot(x,y,w){return '<image href="'+A+'c-front.webp?v=7" x="'+x+'" y="'+y+'" width="'+w+'" height="'+(w*1.25)+'" preserveAspectRatio="xMidYMid meet"/>'}
 var MK={
  tee:function(c){return '<svg viewBox="0 0 200 200"><path d="M70 28c8 10 52 10 60 0l40 18-14 34-18-8v104H62V72l-18 8-14-34z" fill="'+(c==='b'?'#2a2420':'#f3ebdf')+'"/><path d="M70 28c8 10 52 10 60 0" fill="none" stroke="'+(c==='b'?'#3a332d':'#d8cbb6')+'" stroke-width="3"/>'+bot(80,70,40)+'<text x="100" y="138" text-anchor="middle" font-size="9" font-weight="900" letter-spacing="2.4" fill="#ff8a2a" font-family="sans-serif">BEESKIT</text></svg>'},
  hood:function(){return '<svg viewBox="0 0 200 200"><path d="M72 30c4-14 52-14 56 0l42 20-12 44-16-6v100H58V88l-16 6-12-44z" fill="#f5832a"/><path d="M76 30c6 20 42 20 48 0" fill="#c95a0c"/><path d="M92 48v26M108 48v26" stroke="#fff3e4" stroke-width="2" stroke-linecap="round"/><rect x="70" y="140" width="60" height="26" rx="6" fill="#d9640e"/>'+bot(82,80,36)+'</svg>'},
@@ -87,7 +87,7 @@ var PT={
          ja:['オレンジリング ポスター','A2 · マットアート紙','オレンジリングのアーチの下のビスキット。お部屋を明るくするポスター。',['A2']]}
 };
 var P=[
- {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp',apply:1},
+ {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp?v=7',apply:1},
  {id:'tee',c:2,tag:'NEW',svg:MK.tee('c')},
  {id:'hood',c:2,svg:MK.hood()},
  {id:'mug',c:3,svg:MK.mug()},
@@ -250,6 +250,7 @@ function autoRail(el,speed){
   var pos=0,last=0,hold=0,hover=false,drag=null,moved=false,vis=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fill(){
     $$('[data-clone]',el).forEach(function(c){c.remove()});
+    if(!speed)return;  // speed 0: 자동 흐름·반복 없이 끌기만
     var kids=[].slice.call(el.children);
     kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.tabIndex=-1;el.appendChild(c)});
     pos=el.scrollLeft;
@@ -277,10 +278,10 @@ function autoRail(el,speed){
   el.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
   el.addEventListener('dragstart',function(e){e.preventDefault()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(el);
-  el._rail={fill:fill};fill();requestAnimationFrame(tick);
+  el._rail={fill:fill};fill();if(speed)requestAnimationFrame(tick);
 }
 renderStories();
-autoRail($('#stories'),22);
+autoRail($('#stories'),0);
 autoRail($('#homeMall'),18);
 
 /* ---------- audio ---------- */
@@ -317,7 +318,7 @@ $('#vizX').addEventListener('click',function(){requestClose('viz')});
 /* ---------- chat ---------- */
 function now(){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),h12=(h%12)||12;
   if(LANG==='en')return h12+':'+m+(h<12?' AM':' PM');if(LANG==='ja')return (h<12?'午前':'午後')+h12+':'+m;return (h<12?'오전 ':'오후 ')+h12+':'+m}
-var AV='<div class="avatar"><img src="'+A+'c-front.webp" alt=""></div>';
+var AV='<div class="avatar"><img src="'+A+'c-front.webp?v=7" alt=""></div>';
 var CH={
  ko:{script:['안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.','여기가 내 방이야. 책상 위가 제일 좋아.','테마곡 들어 봤어? 오렌지링!'],
      song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 티셔츠, 후드, 머그컵, 키링, 스티커, 포스터까지.',xmas:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
@@ -403,7 +404,7 @@ else $('#lastLine').textContent=C.script[2];
 /* ---------- call: Hold ---------- */
 $$('[data-call]').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.call==='video';
-  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>'+L(v?'holdVideo':'holdVoice')+'</p><button class="end" data-close aria-label="'+L('hangup')+'"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
+  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp?v=7" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>'+L(v?'holdVideo':'holdVoice')+'</p><button class="end" data-close aria-label="'+L('hangup')+'"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
 })});
 
 /* ---------- cheer ---------- */
@@ -434,7 +435,7 @@ $('#cheerBtn').addEventListener('click',function(e){
     var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]]('c');
     var k=Lx.indexOf(x);h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s;--fd:'+(3.8+k*.45).toFixed(2)+'s;--fdl:'+(-k*.9).toFixed(1)+'s;--fa:'+(k%2?-9:-7)+'px;--fz:'+(k%2?2:-2)+'deg">'+inner+'</div>';
   });
-  h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
+  h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp?v=7" alt="BEESKIT"><i class="eye"></i></div>';
   st.innerHTML=h;
   var hr=$('.hero');hr.classList.add('go');setTimeout(function(){hr.classList.add('lit')},2100);
 })();

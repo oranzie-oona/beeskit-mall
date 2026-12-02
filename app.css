@@ -1,3 +1,9 @@
+/* Vol9 · 폰트를 사이트 안에 두고(외부 CDN 제거) 쓰는 글자만 담아 가볍게 */
+@font-face{font-family:Pretendard;font-style:normal;font-weight:100 500;font-display:swap;src:url(/assets/fonts/pd-Regular.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/pd-SemiBold.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/pd-Bold.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/pd-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/pd-Black.woff2) format('woff2')}
 /* BEESKIT 메신저몰 · mall.oranzie.com · Vol1 */
 :root{
   --bg:#120d0a;--bg2:#1b1410;--bg3:#251c16;--card:#1d1612;

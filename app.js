@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol5 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol6 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -171,40 +171,117 @@ var STT={
 var STK=['blueprint','xmas','gift','delivery','theme','message','room','factory','letter','together'];
 var ST=STK.map(function(k){var t=(STT[LANG]||STT.ko)[k];return [k,t[0],t[1]]});
 var seen=store.get('seen2',[]);
-function renderStories(){$('#stories').innerHTML=ST.map(function(s,i){return '<button class="st'+(seen.indexOf(i)>=0?' seen':'')+'" data-st="'+i+'"><i><img src="'+A+'st-'+s[0]+'.webp" alt="" loading="lazy"></i><span>'+s[1]+'</span></button>'}).join('')}
-renderStories();
-var si=0,stT,stTok=0,storyImg=$('#storyImg');
-function preload(i){if(i>=0&&i<ST.length){var im=new Image();im.src=A+'p-'+ST[i][0]+'.webp'}}
+/* 이야기 카드 본문 — 비스킷의 말 */
+var STB={
+ ko:{blueprint:'내가 처음 생긴 곳은 종이 위였어요.\n눈 하나, 왕관 하나, 주황 발 두 개.\n33명만 만날 거라서 선 하나도 대충 긋지 않았대요.',
+  xmas:'트리 아래에서 기다리는 건 선물만이 아니에요.\n올해는 제가 그 자리에 앉아 있고 싶어요.\n반짝이는 불빛 옆에서 처음 인사할게요.',
+  gift:'상자 뚜껑이 열리는 그 1초를 오래 상상했어요.\n별이 튀어 오르는 것처럼 놀라 줬으면 좋겠어요.\n그다음 인사는 제가 먼저 할게요.',
+  delivery:'트럭에 오르기 전에 저는 마지막 시험을 봐요.\n눈이 켜지는지, 팔이 움직이는지 하나하나요.\n통과한 비스킷만 길을 떠나요.',
+  theme:'저한테도 노래가 생겼어요. 이름은 오렌지링.\n처음 들었을 때 눈이 저절로 깜빡였어요.\n테마곡 탭에서 같이 들어요.',
+  message:'하루에 한 번, 제가 먼저 말을 걸어요.\n별일 없는 날이어도 괜찮아요.\n메신저에서 저랑 이야기해요.',
+  room:'제 자리는 거창하지 않아요.\n높이 20cm, 책상 한쪽이면 충분해요.\n스탠드 불빛 옆에서 당신의 하루를 지켜볼게요.',
+  factory:'저는 공장 라인에서 쏟아져 나오지 않아요.\n금형 없이, 한 대씩 만들어져요.\n그래서 33대 모두 조금씩 사연이 달라요.',
+  letter:'달력에 동그라미 친 날이 있어요.\n그날 열어 볼 편지를 미리 써 두었어요.\n내용은 아직 비밀이에요.',
+  together:'서로 다른 책상 위에 있어도\n같은 노래를 듣는 사이가 될 거예요.\n그 33명 중 한 명이 되어 주세요.'},
+ en:{blueprint:'I was born on paper.\nOne eye, one crown, two orange feet.\nI’ll only meet 33 people, so not a single line was drawn carelessly.',
+  xmas:'Gifts aren’t the only thing waiting under the tree.\nThis year, I want that spot.\nI’ll say my first hello beside the twinkling lights.',
+  gift:'I’ve imagined that one second when the lid lifts.\nI hope you’re surprised, like stars popping out.\nAfter that, I’ll say hello first.',
+  delivery:'Before I get on the truck, I take one last test.\nDoes my eye light up? Do my arms move?\nOnly the BEESKITs that pass set off.',
+  theme:'I have a song now. It’s called Orange Ring.\nThe first time I heard it, my eye blinked on its own.\nLet’s listen together in the Theme tab.',
+  message:'Once a day, I’ll talk to you first.\nEven on days when nothing happens.\nCome chat with me in Messages.',
+  room:'I don’t need much space.\nI’m 20cm tall — one corner of your desk is enough.\nI’ll keep you company by the lamp light.',
+  factory:'I don’t pour out of a factory line.\nNo molds — I’m made one at a time.\nSo each of the 33 has its own little story.',
+  letter:'There’s a day circled on the calendar.\nI’ve already written a letter to open that day.\nWhat it says is still a secret.',
+  together:'Even on 33 different desks,\nwe’ll be listening to the same song.\nWill you be one of the 33?'},
+ ja:{blueprint:'ぼくが最初に生まれたのは紙の上でした。\n目がひとつ、王冠がひとつ、オレンジの足がふたつ。\n33人にしか会えないから、線一本も手を抜かなかったそうです。',
+  xmas:'ツリーの下で待っているのはプレゼントだけじゃありません。\n今年はぼくがその場所にいたいんです。\nきらきらの光のそばで、はじめましてを言います。',
+  gift:'箱のふたが開くその1秒を、ずっと想像していました。\n星が飛び出すみたいに驚いてくれたらうれしいな。\nそのあとは、ぼくから先にあいさつします。',
+  delivery:'トラックに乗る前に、最後のテストを受けます。\n目は光るか、腕は動くか、ひとつずつ。\n合格したビスキットだけが旅に出ます。',
+  theme:'ぼくにも歌ができました。名前はオレンジリング。\nはじめて聴いたとき、目が勝手にまばたきしました。\nテーマ曲タブでいっしょに聴きましょう。',
+  message:'一日一回、ぼくから話しかけます。\n何もない日でも大丈夫。\nメッセンジャーでおしゃべりしましょう。',
+  room:'ぼくの居場所は大げさじゃありません。\n高さ20cm、机のすみっこで十分です。\nスタンドの光のそばで、あなたの一日を見守ります。',
+  factory:'ぼくは工場のラインから次々に出てくるわけじゃありません。\n金型なしで、一台ずつ作られます。\nだから33台それぞれに、ちょっとずつ物語があります。',
+  letter:'カレンダーに丸をつけた日があります。\nその日に開ける手紙を、もう書いておきました。\n中身はまだ秘密です。',
+  together:'違う机の上にいても、\n同じ歌を聴く仲間になれます。\nその33人のひとりになってください。'}
+};
+var STU={ko:{prev:'이전',next:'다음 이야기',last:'처음으로',on:'소리 켜기',off:'소리 끄기'},en:{prev:'Back',next:'Next story',last:'Start over',on:'Sound on',off:'Sound off'},ja:{prev:'前へ',next:'次のお話',last:'最初から',on:'音をオン',off:'音をオフ'}}[LANG]||{};
+var STBody=STB[LANG]||STB.ko;
+function renderStories(){var el=$('#stories');el.innerHTML=ST.map(function(s,i){return '<button class="st'+(seen.indexOf(i)>=0?' seen':'')+'" data-st="'+i+'"><i><img src="'+A+'st-'+s[0]+'.webp" alt="" loading="lazy"></i><span>'+s[1]+'</span></button>'}).join('');if(el._rail)el._rail.fill()}
+var si=0,stTok=0,stHold=false,stSnd=false,sv=$('#storyVid'),stFb;
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function setSnd(){var b=$('#storySnd');b.classList.toggle('on',stSnd);b.setAttribute('aria-label',stSnd?STU.off:STU.on);
+  b.innerHTML=stSnd?'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function playV(){sv.muted=!stSnd;var pr=sv.play();if(pr&&pr.catch)pr.catch(function(){if(!sv.muted){stSnd=false;setSnd();sv.muted=true;sv.play().catch(function(){})}})}
+function barTick(){var b=$('#storyBar').children[si];if(!b||$('#story').hidden)return;var d=sv.duration||8;b.firstChild.style.width=Math.min(100,sv.currentTime/d*100)+'%';if(!sv.paused)requestAnimationFrame(barTick)}
 function showStory(i){
   if(i<0)i=0;if(i>=ST.length){requestClose('story');return}
-  si=i;var s=ST[i],tok=++stTok;clearTimeout(stT);
-  var thumb=A+'st-'+s[0]+'.webp',full=A+'p-'+s[0]+'.webp';
-  // 작은 사진을 먼저 깔아 검은 화면이 보이지 않게 하고, 큰 사진이 뜬 뒤부터 5초를 셈
-  $('#storyBg').style.backgroundImage='url('+thumb+')';
-  storyImg.classList.remove('ready');
-  $('#storyCap').innerHTML='<b>'+s[1]+'</b><span>'+s[2]+'</span>';
+  si=i;var s=ST[i],tok=++stTok;clearTimeout(stFb);stHold=false;
+  $('#storyBg').style.backgroundImage='url('+A+'st-'+s[0]+'.webp)';
   $('#storyBar').innerHTML=ST.map(function(_,k){return '<i class="'+(k<i?'done':'')+'"><b></b></i>'}).join('');
+  var last=i===ST.length-1,n=('0'+(i+1)).slice(-2);
+  $('#storyCard').innerHTML='<div class="sc-top"><span>EPISODE '+n+'</span><em>'+n+' / '+ST.length+'</em></div><h3>'+esc(s[1])+'</h3><p class="sc-body">'+esc(STBody[s[0]]||'').replace(/\n/g,'<br>')+'</p><p class="sc-fact">'+esc(s[2])+'</p><div class="sc-nav"><button data-sp'+(i?'':' disabled')+'>‹ '+STU.prev+'</button><button data-sn class="nx">'+(last?STU.last:STU.next)+' ›</button></div>';
+  $('#storyCard').scrollTop=0;
   if(seen.indexOf(i)<0){seen.push(i);store.set('seen2',seen)}
-  var im=new Image(),started=false;
-  function start(ok){
-    if(tok!==stTok||started)return;started=true;
-    storyImg.src=ok?full:thumb;if(ok)$('#storyBg').style.backgroundImage='url('+full+')';
-    storyImg.classList.add('ready');
-    var bar=$('#storyBar').children[i];if(bar)bar.className='cur';
-    stT=setTimeout(function(){showStory(si+1)},5000);
-    preload(i+1);
-  }
-  im.onload=function(){start(true)};im.onerror=function(){start(false)};
-  setTimeout(function(){start(false)},6000); // 너무 늦으면 작은 사진으로 진행
-  im.src=full;
+  sv.classList.remove('ready','fb');sv.removeAttribute('poster');
+  sv.src=A+'v-'+s[0]+'.mp4?v=6';
+  sv.onloadeddata=function(){if(tok===stTok)sv.classList.add('ready')};
+  sv.onerror=function(){if(tok!==stTok)return;sv.poster=A+'vp-'+s[0]+'.webp';sv.classList.add('ready','fb');stFb=setTimeout(endStory,7000)};
+  playV();
+  if(i+1<ST.length){try{fetch(A+'v-'+ST[i+1][0]+'.mp4?v=6').catch(function(){})}catch(e){}}
 }
-function hideStory(){stTok++;clearTimeout(stT);$('#story').hidden=true;renderStories()}
-$('#stories').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;$('#story').hidden=false;openLayer('story',hideStory);showStory(+b.dataset.st)});
+function endStory(){var b=$('#storyBar').children[si];if(b){b.className='done';b.firstChild.style.width=''}
+  if(stHold){$('#storyCard').classList.add('wait');return}  // 카드를 읽는 중이면 넘기지 않고 '다음' 버튼만 반짝
+  showStory(si+1)}
+sv.addEventListener('play',function(){requestAnimationFrame(barTick)});
+sv.addEventListener('ended',function(){endStory()});
+function hideStory(){stTok++;clearTimeout(stFb);sv.pause();sv.removeAttribute('src');sv.load();$('#story').hidden=true;$('#storyCard').classList.remove('wait');renderStories()}
+$('#stories').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;$('#story').hidden=false;openLayer('story',hideStory);setSnd();showStory(+b.dataset.st)});
+['scroll','touchstart','wheel','mousedown'].forEach(function(ev){$('#storyCard').addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('.sc-nav'))return;stHold=true},{passive:true})});
 $('#story').addEventListener('click',function(e){
   if(e.target.closest('[data-close-story]'))return requestClose('story');
-  if(e.target.closest('.story-nav.prev'))return showStory(si-1);
+  if(e.target.closest('#storySnd')){stSnd=!stSnd;setSnd();sv.muted=!stSnd;if(sv.paused&&!sv.ended)playV();return}
+  if(e.target.closest('[data-sp]')||e.target.closest('.story-nav.prev'))return showStory(si-1);
+  if(e.target.closest('[data-sn]')){$('#storyCard').classList.remove('wait');return si===ST.length-1?showStory(0):showStory(si+1)}
   if(e.target.closest('.story-nav.next'))return showStory(si+1);
 });
+
+/* ---------- 가로 목록: 천천히 왼쪽으로 흐르고, 마우스로 끌어서 넘기기 ---------- */
+function autoRail(el,speed){
+  var pos=0,last=0,hold=0,hover=false,drag=null,moved=false,vis=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fill(){
+    $$('[data-clone]',el).forEach(function(c){c.remove()});
+    var kids=[].slice.call(el.children);
+    kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.tabIndex=-1;el.appendChild(c)});
+    pos=el.scrollLeft;
+  }
+  function period(){var c=el.querySelector('[data-clone]');return c?c.offsetLeft-el.children[0].offsetLeft:0}
+  function wrap(){var p=period();if(!p)return;if(el.scrollLeft>p){el.scrollLeft-=p;pos-=p;if(drag)drag.sl-=p}else if(el.scrollLeft<1&&(drag||performance.now()<hold)){el.scrollLeft+=p;pos+=p;if(drag)drag.sl+=p}}
+  function pause(ms){hold=Math.max(hold,performance.now()+(ms||0))}
+  function tick(t){
+    var dt=Math.min(64,t-(last||t));last=t;
+    var on=!still&&vis&&!hover&&!drag&&t>hold&&el.offsetParent&&document.visibilityState==='visible';
+    if(on){pos+=speed*dt/1000;el.scrollLeft=pos;if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;wrap()}
+    else pos=el.scrollLeft;
+    requestAnimationFrame(tick);
+  }
+  el.classList.add('auto');
+  el.addEventListener('scroll',function(){if(drag||performance.now()<hold)wrap()},{passive:true});
+  el.addEventListener('touchstart',function(){pause(1e9)},{passive:true});
+  el.addEventListener('touchend',function(){hold=0;pause(2500)},{passive:true});
+  el.addEventListener('wheel',function(){pause(2500)},{passive:true});
+  el.addEventListener('mouseenter',function(){hover=true});
+  el.addEventListener('mouseleave',function(){hover=false;pause(800)});
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,sl:el.scrollLeft};moved=false});
+  window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('dragging')}if(moved){var p=period(),t=drag.sl-dx;if(p){if(t<0){drag.sl+=p;t+=p}else if(t>p){drag.sl-=p;t-=p}}el.scrollLeft=t;pos=t}});
+  window.addEventListener('pointerup',function(){if(!drag)return;drag=null;el.classList.remove('dragging');pause(1500);setTimeout(function(){moved=false},0)});
+  el.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  el.addEventListener('dragstart',function(e){e.preventDefault()});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(el);
+  el._rail={fill:fill};fill();requestAnimationFrame(tick);
+}
+renderStories();
+autoRail($('#stories'),22);
+autoRail($('#homeMall'),18);
 
 /* ---------- audio ---------- */
 var au=$('#audio'),seek=$('#seek'),vt=$('#v-theme');
@@ -355,7 +432,7 @@ $('#cheerBtn').addEventListener('click',function(e){
   var h='';
   Lx.forEach(function(x){
     var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]]('c');
-    h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s">'+inner+'</div>';
+    var k=Lx.indexOf(x);h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s;--fd:'+(3.8+k*.45).toFixed(2)+'s;--fdl:'+(-k*.9).toFixed(1)+'s;--fa:'+(k%2?-9:-7)+'px;--fz:'+(k%2?2:-2)+'deg">'+inner+'</div>';
   });
   h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
   st.innerHTML=h;

@@ -351,3 +351,39 @@ html:not([lang=ko]) .hero-stage{bottom:236px}
 }
 html[lang=ja] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
 .hero-cta .btn-or,.hero-cta .btn-glass{white-space:nowrap;padding:0 16px}
+
+/* Vol6 · 비스킷 이야기(영상 + 이야기 카드) */
+.story{flex-direction:column;justify-content:flex-start;align-items:stretch;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.story-bg{inset:-60px;filter:blur(34px) brightness(.4)}
+.story-x{top:calc(18px + env(safe-area-inset-top,0px))}
+.story-media{position:relative;flex:none;margin:22px 0 0;aspect-ratio:16/9;background:rgba(0,0,0,.25);z-index:1}
+.story-media video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.story-media video.ready{opacity:1}
+.story-media .story-nav{width:40%}
+.story-snd{position:absolute;right:10px;bottom:10px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(18,13,10,.6);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.story-snd svg{width:19px;height:19px}
+.story-snd.on{background:var(--or);color:#1a0f07}
+.story-bar i.cur b{animation:none}
+.story-card{position:relative;z-index:2;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:16px 14px calc(16px + var(--sb));padding:0 22px 18px;border-radius:20px;background:#f6ecdd;color:#2a1d14;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);-webkit-user-select:text;user-select:text;scrollbar-width:thin;scrollbar-color:rgba(120,80,40,.35) transparent}
+.story-card::-webkit-scrollbar{width:5px}.story-card::-webkit-scrollbar-thumb{background:rgba(120,80,40,.35);border-radius:5px}
+.sc-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;margin-bottom:6px;background:#f6ecdd;border-bottom:2px dashed rgba(255,122,26,.55);font-size:11px;font-weight:900;letter-spacing:.2em;color:#e0701a}
+.sc-top em{font-style:normal;letter-spacing:.06em;color:#a38668}
+.story-card h3{font-size:24px;line-height:1.3;font-weight:900;letter-spacing:-.3px;margin:8px 0 10px;color:#22160e}
+.sc-body{font-size:15px;line-height:1.75;color:#3d2c20}
+.sc-fact{margin-top:12px;padding-top:10px;border-top:1px solid rgba(90,60,30,.14);font-size:12.5px;font-weight:700;color:#b35a14}
+.sc-fact::before{content:'';display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#ff8a2a;vertical-align:middle}
+.sc-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.sc-nav button{height:38px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800;color:#6b4a2e;background:rgba(120,80,40,.08)}
+.sc-nav button:disabled{opacity:.35;cursor:default}
+.sc-nav .nx{color:#fff;background:#ff8a2a}
+.story-card.wait .nx{animation:nxp 1.2s ease-in-out infinite}
+@keyframes nxp{50%{box-shadow:0 0 0 6px rgba(255,138,42,.25)}}
+@media (min-height:760px){.story-card h3{font-size:26px}}
+/* Vol6 · 가로 목록 자동 흐름 + 마우스 끌기 */
+.rail.auto{scroll-snap-type:none}
+.stories.auto,.rail.auto{cursor:grab}
+.stories.dragging,.rail.dragging{cursor:grabbing}
+.dragging *{pointer-events:none}
+/* Vol6 · 히어로 굿즈 둥둥 */
+.hero.lit .it:not(.main){animation:itfly 1.3s var(--ease) var(--d) both,bob var(--fd) ease-in-out var(--fdl) infinite}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 var(--fa);rotate:var(--fz)}}

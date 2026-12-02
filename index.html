@@ -19,10 +19,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon2.png">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<script src="/i18n.js?v=5"></script>
+<script src="/i18n.js?v=6"></script>
 <link rel="preload" as="image" href="/assets/c-main.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="/app.css?v=5">
+<link rel="stylesheet" href="/app.css?v=6">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -237,9 +237,9 @@
 
 <!-- sheets & overlays -->
 <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-card" id="sheetCard"><button class="sheet-grip" data-close aria-label="닫기"><i></i></button><div id="sheetBody"></div></div></div>
-<div class="story" id="story" hidden><div class="story-bg" id="storyBg"></div><div class="story-bar" id="storyBar"></div><img id="storyImg" alt=""><div class="story-cap" id="storyCap"></div><button class="ic-btn story-x" data-close-story aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="story-nav prev" aria-label="이전"></button><button class="story-nav next" aria-label="다음"></button></div>
+<div class="story" id="story" hidden><div class="story-bg" id="storyBg"></div><div class="story-bar" id="storyBar"></div><button class="ic-btn story-x" data-close-story aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="story-media"><video id="storyVid" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><button class="story-nav prev" aria-label="이전"></button><button class="story-nav next" aria-label="다음"></button><button class="story-snd" id="storySnd" aria-label="소리"></button></div><article class="story-card" id="storyCard"></article></div>
 <div class="viz" id="viz" hidden><button class="ic-btn viz-x" id="vizX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><video id="vid" playsinline controls preload="none" poster="/assets/vposter.webp"></video></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>

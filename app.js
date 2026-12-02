@@ -137,7 +137,7 @@ $('#vizX').addEventListener('click',function(){vid.pause();$('#viz').hidden=true
 
 /* ---------- chat ---------- */
 function now(){var d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)}
-var AV='<div class="avatar"><img src="'+A+'c-front.webp" alt=""></div>';
+var AV='<div class="avatar"><img src="'+A+'avatar.webp" alt=""></div>';
 var SCRIPT=[
  {t:'text',v:'안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.'},
  {t:'img',v:'p-room-s'},
@@ -214,7 +214,7 @@ if(hist&&hist.length){var l=hist.filter(function(m){return !m.me&&m.t==='text'})
 /* ---------- call: Hold ---------- */
 $$('[data-call]').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.call==='video';
-  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>지금은 '+(v?'영상':'음성')+' 통화 연결을 준비 중이에요.<br>비스킷이 곧 전화를 받을 수 있게 될 거예요.</p><button class="end" data-close aria-label="끊기"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
+  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'avatar.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>지금은 '+(v?'영상':'음성')+' 통화 연결을 준비 중이에요.<br>비스킷이 곧 전화를 받을 수 있게 될 거예요.</p><button class="end" data-close aria-label="끊기"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
 })});
 
 /* ---------- cheer ---------- */
@@ -227,6 +227,32 @@ $('#cheerBtn').addEventListener('click',function(e){
   h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   document.body.appendChild(h);setTimeout(function(){h.remove()},1000);
 });
+
+/* ---------- intro ---------- */
+(function(){
+  var it=$('#intro');if(!it)return;
+  if(store.get('intro',0)){it.remove();return}
+  document.body.style.overflow='hidden';
+  // [위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 출발 방향을 반대로 두어 서로 엇갈리며 자리 잡음
+  var L=[
+   ['poster',20,22,27,-8,'300px','-60px','24deg',.05],
+   ['tee',80,18,28,8,'-300px','90px','-30deg',.15],
+   ['hood',17,58,28,-7,'300px','-140px','28deg',.25],
+   ['mug',84,52,22,6,'-300px','-120px','-24deg',.35],
+   ['key',28,86,14,12,'240px','-200px','40deg',.45],
+   ['sticker',74,84,19,-10,'-240px','-180px','-36deg',.55]
+  ];
+  var h='';
+  L.forEach(function(x){
+    var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]==='tee'?'tee':x[0]]('c');
+    h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s">'+inner+'</div>';
+  });
+  h+='<div class="it main" style="left:50%;top:46%;width:32%;--r:0deg;--fx:0px;--fy:260px;--fr:0deg;--d:.6s"><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
+  $('#introStage').innerHTML=h;
+  var done=false,t1=setTimeout(function(){it.classList.add('lit')},1850),t2=setTimeout(close,4300);
+  function close(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);store.set('intro',1);it.classList.add('out');document.body.style.overflow='';setTimeout(function(){it.remove()},700)}
+  it.addEventListener('click',close);
+})();
 
 /* ---------- esc / hash ---------- */
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('#viz').hidden)$('#vizX').click();else if(!$('#story').hidden)closeStory();else if(!$('#sheet').hidden)closeSheet();else if(!$('#room').hidden)$('#roomBack').click()});

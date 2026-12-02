@@ -260,10 +260,13 @@ svg{fill:currentColor}
 .sheet{position:fixed;inset:0;z-index:50}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fade .25s}
 @keyframes fade{from{opacity:0}}
-.sheet-card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;background:var(--bg2);border-radius:26px 26px 0 0;border-top:1px solid var(--line2);padding:10px 20px calc(20px + var(--sb));animation:up .35s var(--ease)}
+.sheet-card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--bg2);border-radius:26px 26px 0 0;border-top:1px solid var(--line2);padding:4px 20px calc(20px + var(--sb));animation:up .35s var(--ease)}
 @keyframes up{from{transform:translate(-50%,100%)}}
-.sheet-card::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px}
-.sd-img{border-radius:20px;overflow:hidden;aspect-ratio:1;background:radial-gradient(90% 80% at 50% 35%,#3a2a1f,#1f1712);display:grid;place-items:center}
+.sheet-grip{display:block;width:100%;height:26px;margin:-6px 0 8px;cursor:grab;touch-action:none}
+.sheet-grip i{display:block;width:44px;height:5px;border-radius:5px;background:rgba(255,232,206,.28);margin:8px auto 0}
+.sheet-card{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,232,206,.22) transparent}
+.sheet-card::-webkit-scrollbar{width:6px}.sheet-card::-webkit-scrollbar-thumb{background:rgba(255,232,206,.22);border-radius:6px}.sheet-card::-webkit-scrollbar-track{background:transparent}
+.sd-img{border-radius:20px;overflow:hidden;height:min(40dvh,340px);background:radial-gradient(90% 80% at 50% 35%,#3a2a1f,#1f1712);display:grid;place-items:center}
 .sd-img svg{width:80%;height:80%}
 .sd-img img{width:100%;height:100%;object-fit:cover}
 .sd-cat{margin-top:16px}
@@ -321,3 +324,30 @@ svg{fill:currentColor}
 @keyframes eyeglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 @keyframes haloglow{0%,100%{opacity:0}50%{opacity:1}}
 .hero:not(.go) .it{animation-play-state:paused}
+
+/* Vol5 */
+.sd-img svg{height:86%;width:auto}
+.sd-price.tba,.pc .price.tba{color:var(--mu)}
+.sd-soon{display:block;width:max-content;margin:0 auto 8px;font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:999px;color:var(--or2);background:rgba(255,138,42,.14);border:1px solid rgba(255,138,42,.35)}
+.story{overflow:hidden}
+.story-bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.story img{position:relative;opacity:0;transition:opacity .35s ease}
+.story img.ready{opacity:1}
+html:not([lang=ko]) .hero-copy h1{white-space:normal}
+html:not([lang=ko]) .hero-copy h1 span{display:block;font-size:.78em}
+html:not([lang=ko]) .hero-stage{bottom:236px}
+/* 데스크탑 양옆 안내판 */
+.side{display:none}
+@media (min-width:1100px){
+  .side{display:flex;flex-direction:column;position:fixed;top:50%;transform:translateY(-50%);z-index:1;width:calc((100vw - 480px)/2 - 64px);max-width:340px;color:var(--tx)}
+  .side-l{right:calc(50% + 240px + 48px);text-align:right;align-items:flex-end}
+  .side-l h2{font-size:34px;line-height:1.2;font-weight:900;letter-spacing:-.5px;margin:12px 0 14px;word-break:keep-all}
+  .side-l p{font-size:15px;line-height:1.75;color:var(--cream);opacity:.85}
+  .side-r{left:calc(50% + 240px + 48px);align-items:flex-start}
+  .qr-card{background:#fff;padding:14px;border-radius:22px;box-shadow:0 20px 50px -14px rgba(0,0,0,.7),0 0 0 6px rgba(255,138,42,.18)}
+  .qr-card img{display:block;width:180px;height:180px}
+  .side-r b{margin-top:18px;font-size:16px;font-weight:800}
+  .side-r span{margin-top:4px;font-size:13px;color:var(--mu);letter-spacing:.02em}
+}
+html[lang=ja] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+.hero-cta .btn-or,.hero-cta .btn-glass{white-space:nowrap;padding:0 16px}

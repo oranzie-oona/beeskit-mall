@@ -19,12 +19,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon2.png">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
+<script src="/i18n.js?v=5"></script>
 <link rel="preload" as="image" href="/assets/c-main.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/app.css?v=5">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
+<aside class="side side-l" aria-hidden="true">
+  <span class="eyebrow or">BEESKIT MESSENGER MALL</span>
+  <h2 data-t="sideH">휴대폰에서 만나 보세요</h2>
+  <p data-t="sideP">비스킷과 대화하고, 테마곡을 듣고,<br>굿즈를 고르는 메신저몰입니다.<br>휴대폰에서 열면 앱처럼 설치해<br>매일 만날 수 있어요.</p>
+</aside>
+<aside class="side side-r" aria-hidden="true">
+  <div class="qr-card"><img src="/assets/qr.png" alt="" width="200" height="200"></div>
+  <b data-t="qrCap">카메라로 비추면 바로 열려요</b>
+  <span>mall.oranzie.com</span>
+</aside>
 <div class="shell" id="shell">
 
 <!-- ============ HOME ============ -->
@@ -37,11 +48,11 @@
       <button class="ic-btn" data-go="msg" aria-label="메시지"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><i class="dot"></i></button>
     </div>
     <div class="hero-copy">
-      <h1>BEESKIT <span>메신저몰</span></h1>
-      <p>오렌지의 첫 번째 로봇 · 오직 33대</p>
+      <h1 data-t="h1">BEESKIT <span>메신저몰</span></h1>
+      <p data-t="heroSub">오렌지의 첫 번째 로봇 · 오직 33대</p>
       <div class="hero-cta">
-        <button class="btn-or" data-go="msg">메시지 보내기</button>
-        <button class="btn-glass" data-go="theme"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>테마곡 듣기</button>
+        <button class="btn-or" data-go="msg" data-t="btnMsg">메시지 보내기</button>
+        <button class="btn-glass" data-go="theme"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-t="btnTheme">테마곡 듣기</span></button>
       </div>
     </div>
   </header>
@@ -50,38 +61,38 @@
     <div class="avatar"><img src="/assets/c-front.webp" alt=""></div>
     <div class="pf-txt">
       <b>BEESKIT <svg class="verify" viewBox="0 0 24 24" aria-label="공식"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.4z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#120d0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      <span>@beeskit · 테이블 위의 작은 동반자</span>
+      <span data-t="pfSub">@beeskit · 테이블 위의 작은 동반자</span>
     </div>
   </div>
   <div class="stats">
-    <div><b>33</b><span>오직 33대</span></div>
-    <div><b>20<small>cm</small></b><span>탁상 로봇</span></div>
-    <div><b>2:57</b><span>테마곡</span></div>
-    <div><b>12.25</b><span>크리스마스</span></div>
+    <div><b>33</b><span data-t="st1">오직 33대</span></div>
+    <div><b>20<small>cm</small></b><span data-t="st2">탁상 로봇</span></div>
+    <div><b>2:57</b><span data-t="st3">테마곡</span></div>
+    <div><b>12.25</b><span data-t="st4">크리스마스</span></div>
   </div>
 
-  <div class="sec-h"><h2>비스킷의 이야기</h2><span>눌러서 보기</span></div>
+  <div class="sec-h"><h2 data-t="secStory">비스킷 이야기</h2><span data-t="tapView">눌러서 보기</span></div>
   <div class="stories" id="stories"></div>
 
   <button class="feature theme-feature" data-go="theme">
     <img src="/assets/p-theme-s.webp" alt="" loading="lazy">
     <div>
-      <span class="eyebrow or">테마곡</span>
-      <b>오렌지링</b>
-      <span class="mu">BEESKIT · 2분 57초 · 비주얼라이저 감상</span>
+      <span class="eyebrow or" data-t="ftTag">테마곡</span>
+      <b data-t="song">오렌지링</b>
+      <span class="mu" data-t="ftMeta">BEESKIT · 2분 57초 · 비주얼라이저 감상</span>
     </div>
     <i class="play-dot"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
   </button>
 
-  <div class="sec-h"><h2>BEESKIT MALL</h2><button data-go="mall">전체 보기 ›</button></div>
+  <div class="sec-h"><h2>BEESKIT MALL</h2><button data-go="mall" data-t="seeAll">전체 보기 ›</button></div>
   <div class="rail" id="homeMall"></div>
 
   <button class="letter" data-go="msg">
     <img src="/assets/p-letter.webp" alt="" loading="lazy">
     <div class="letter-copy">
       <span class="eyebrow or">12 · 25</span>
-      <b>크리스마스에 열리는 편지</b>
-      <span>비스킷이 준비한 이야기가 메신저로 도착해요</span>
+      <b data-t="letterT">크리스마스에 열리는 편지</b>
+      <span data-t="letterS">비스킷이 준비한 이야기가 메신저로 도착해요</span>
     </div>
   </button>
 
@@ -93,18 +104,18 @@
 
 <!-- ============ MESSAGES ============ -->
 <section class="view" id="v-msg" aria-label="메시지">
-  <div class="list-head"><h2>메시지</h2></div>
+  <div class="list-head"><h2 data-t="msgs">메시지</h2></div>
   <button class="room-item" id="openRoom">
     <div class="avatar sm"><img src="/assets/c-front.webp" alt=""></div>
-    <div class="ri-txt"><b>비스킷</b><span id="lastLine">테마곡 들어 봤어? 오렌지링!</span></div>
-    <div class="ri-meta"><span id="lastTime">방금</span><i class="badge" id="unread">3</i></div>
+    <div class="ri-txt"><b data-t="bot">비스킷</b><span id="lastLine">테마곡 들어 봤어? 오렌지링!</span></div>
+    <div class="ri-meta"><span id="lastTime" data-t="justNow">방금</span><i class="badge" id="unread">3</i></div>
   </button>
   <div class="room-item locked">
     <div class="avatar sm ring"><img src="/assets/p-together-s.webp" alt=""></div>
-    <div class="ri-txt"><b>오렌지링 라운지</b><span>비스킷 S1 주인들의 대화방 · 12.25 열림</span></div>
+    <div class="ri-txt"><b data-t="lounge">오렌지링 라운지</b><span data-t="loungeS">비스킷 S1 주인들의 대화방 · 12.25 열림</span></div>
     <div class="ri-meta"><svg viewBox="0 0 24 24" class="lock"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
   </div>
-  <p class="list-note">대화는 이 기기에만 남아요.</p>
+  <p class="list-note" data-t="listNote">대화는 이 기기에만 남아요.</p>
 </section>
 
 <!-- ============ ROOM ============ -->
@@ -112,20 +123,20 @@
   <header class="room-head">
     <button class="ic-btn" id="roomBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="avatar xs"><img src="/assets/c-front.webp" alt=""></div>
-    <div class="rh-txt"><b>비스킷</b><span><i class="live"></i>지금 활동 중</span></div>
+    <div class="rh-txt"><b data-t="bot">비스킷</b><span><i class="live"></i><span data-t="active">지금 활동 중</span></span></div>
     <button class="ic-btn" data-call="voice" aria-label="음성 통화"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button>
     <button class="ic-btn" data-call="video" aria-label="영상 통화"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></button>
   </header>
   <div class="chat" id="chat"></div>
   <div class="quick" id="quick">
-    <button data-q="테마곡 들려줘">테마곡 들려줘</button>
-    <button data-q="비스킷은 몇 대야?">몇 대야?</button>
-    <button data-q="굿즈 보여줘">굿즈 보여줘</button>
-    <button data-q="크리스마스에 뭐 해?">크리스마스</button>
+    <button data-q="테마곡 들려줘" data-tq="q1" data-t="q1l">테마곡 들려줘</button>
+    <button data-q="비스킷은 몇 대야?" data-tq="q2" data-t="q2l">몇 대야?</button>
+    <button data-q="굿즈 보여줘" data-tq="q3" data-t="q3l">굿즈 보여줘</button>
+    <button data-q="크리스마스에 뭐 해?" data-tq="q4" data-t="q4l">크리스마스</button>
   </div>
   <form class="composer" id="composer" autocomplete="off">
     <button type="button" class="ic-btn plus" aria-label="더하기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-    <input id="msgIn" maxlength="200" placeholder="비스킷에게 메시지 보내기" aria-label="메시지">
+    <input id="msgIn" maxlength="200" placeholder="비스킷에게 메시지 보내기" data-tp="ph" aria-label="메시지">
     <button class="send" aria-label="보내기"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
   </form>
 </section>
@@ -136,7 +147,7 @@
   <div class="theme-wrap">
     <span class="eyebrow or center">THEME SONG</span>
     <div class="cover"><img src="/assets/p-theme.webp" alt="음표 사이의 비스킷"><div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div></div>
-    <h2 class="t-title">오렌지링</h2>
+    <h2 class="t-title" data-t="song">오렌지링</h2>
     <p class="t-sub">BEESKIT · ORANGE RING</p>
     <div class="seek"><input type="range" id="seek" min="0" max="177" step="0.1" value="0" aria-label="재생 위치"><div class="seek-t"><span id="tCur">0:00</span><span id="tDur">2:57</span></div></div>
     <div class="t-ctrl">
@@ -144,12 +155,12 @@
       <button class="play-big" id="playBtn" aria-label="재생"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       <button class="ic-btn lg" id="fwd10" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
-    <button class="viz-btn" id="vizBtn"><img src="/assets/vposter.webp" alt="" loading="lazy"><span><b>비주얼라이저 감상</b><small>세로 영상 · 2분 57초</small></span><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>
+    <button class="viz-btn" id="vizBtn"><img src="/assets/vposter.webp" alt="" loading="lazy"><span><b data-t="vizT">비주얼라이저 감상</b><small data-t="vizS">세로 영상 · 2분 57초</small></span><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>
     <dl class="credit">
-      <div><dt>곡</dt><dd>오렌지링 (Orange Ring)</dd></div>
-      <div><dt>장르</dt><dd>유로팝</dd></div>
-      <div><dt>길이</dt><dd>2분 57초</dd></div>
-      <div><dt>노래</dt><dd>BEESKIT</dd></div>
+      <div><dt data-t="cSong">곡</dt><dd data-t="cSongV">오렌지링 (Orange Ring)</dd></div>
+      <div><dt data-t="cGenre">장르</dt><dd data-t="cGenreV">유로팝</dd></div>
+      <div><dt data-t="cLen">길이</dt><dd data-t="cLenV">2분 57초</dd></div>
+      <div><dt data-t="cVoc">노래</dt><dd>BEESKIT</dd></div>
     </dl>
   </div>
   <audio id="audio" src="/assets/orangering.mp3" preload="none"></audio>
@@ -157,21 +168,21 @@
 
 <!-- ============ MALL ============ -->
 <section class="view" id="v-mall" aria-label="몰">
-  <div class="list-head"><h2>BEESKIT MALL</h2><span class="mu">공식 굿즈 · 7</span></div>
+  <div class="list-head"><h2>BEESKIT MALL</h2><span class="mu" data-t="goodsN">공식 굿즈 · 7</span></div>
   <button class="hero-product" id="s1Card">
         <img src="/assets/c-main.webp" alt="BEESKIT S1" class="hp-bot" loading="lazy">
     <div class="hp-copy">
       <span class="eyebrow or">ONLY 33</span>
       <b>BEESKIT S1</b>
-      <span>오렌지의 첫 번째 로봇</span>
-      <em>구입 신청 ›</em>
+      <span data-t="hpSub">오렌지의 첫 번째 로봇</span>
+      <em data-t="hpBtn">구입 신청 ›</em>
     </div>
   </button>
   <div class="chips" id="cats"></div>
   <div class="grid" id="grid"></div>
   <div class="ship">
     <img src="/assets/p-delivery-s.webp" alt="" loading="lazy">
-    <div><b>굿즈 출시 알림</b><span>마음에 드는 굿즈에 알림을 걸어 두면 출시 소식을 가장 먼저 알려 드려요.</span></div>
+    <div><b data-t="shipT">굿즈 출시 알림</b><span data-t="shipS">마음에 드는 굿즈에 알림을 걸어 두면 출시 소식을 가장 먼저 알려 드려요.</span></div>
   </div>
 </section>
 
@@ -179,56 +190,56 @@
 <section class="view" id="v-about" aria-label="비스킷">
   <div class="about-hero">
         <img src="/assets/c-main.webp" alt="비스킷" class="ah-bot" loading="lazy">
-    <div class="ah-copy"><span class="eyebrow or">PROFILE</span><h2>BEESKIT S1</h2><p>테이블 위에서 빛나는 눈으로 당신을 바라보는<br>높이 20cm의 작은 로봇</p></div>
+    <div class="ah-copy"><span class="eyebrow or">PROFILE</span><h2>BEESKIT S1</h2><p data-t="ahDesc">테이블 위에서 빛나는 눈으로 당신을 바라보는<br>높이 20cm의 작은 로봇</p></div>
   </div>
   <div class="turn"><img src="/assets/r-turn.webp" alt="비스킷 앞 · 옆 · 뒤 · 3/4" loading="lazy"><div class="turn-lb"><span>FRONT</span><span>SIDE</span><span>BACK</span><span>3/4</span></div></div>
   <ul class="spec">
-    <li><b>높이</b><span>200mm · 약 220g</span></li>
-    <li><b>눈</b><span>카메라 + 오렌지 LED 링</span></li>
-    <li><b>가슴</b><span>왕관과 BEESKIT 빛 글자 · 코드캡슐 칸</span></li>
-    <li><b>소리</b><span>스피커 · 마이크</span></li>
-    <li><b>연결</b><span>와이파이로 계속 새로워지는 콘텐츠팩</span></li>
-    <li><b>전원</b><span>USB-C 충전 · 뒤판 배터리 칸</span></li>
+    <li><b data-t="sp1">높이</b><span data-t="sp1v">200mm · 약 220g</span></li>
+    <li><b data-t="sp2">눈</b><span data-t="sp2v">카메라 + 오렌지 LED 링</span></li>
+    <li><b data-t="sp3">가슴</b><span data-t="sp3v">왕관과 BEESKIT 빛 글자 · 코드캡슐 칸</span></li>
+    <li><b data-t="sp4">소리</b><span data-t="sp4v">스피커 · 마이크</span></li>
+    <li><b data-t="sp5">연결</b><span data-t="sp5v">와이파이로 계속 새로워지는 콘텐츠팩</span></li>
+    <li><b data-t="sp6">전원</b><span data-t="sp6v">USB-C 충전 · 뒤판 배터리 칸</span></li>
   </ul>
-  <div class="sec-h"><h2>한 대씩 만들어요</h2></div>
+  <div class="sec-h"><h2 data-t="mkH">한 대씩 만들어요</h2></div>
   <ol class="making">
-    <li><img src="/assets/p-blueprint-s.webp" alt="" loading="lazy"><div><b>그리고</b><span>오직 33대만을 위한 설계</span></div></li>
-    <li><img src="/assets/p-factory-s.webp" alt="" loading="lazy"><div><b>만들고</b><span>금형 없이 한 대씩, 손으로 다듬어요</span></div></li>
-    <li><img src="/assets/p-room-s.webp" alt="" loading="lazy"><div><b>채우고</b><span>콘텐츠팩을 하나씩 장착해요</span></div></li>
-    <li><img src="/assets/p-delivery-s.webp" alt="" loading="lazy"><div><b>보내요</b><span>동작 시험을 통과한 비스킷만</span></div></li>
+    <li><img src="/assets/p-blueprint-s.webp" alt="" loading="lazy"><div><b data-t="mk1">그리고</b><span data-t="mk1s">오직 33대만을 위한 설계</span></div></li>
+    <li><img src="/assets/p-factory-s.webp" alt="" loading="lazy"><div><b data-t="mk2">만들고</b><span data-t="mk2s">금형 없이 한 대씩, 손으로 다듬어요</span></div></li>
+    <li><img src="/assets/p-room-s.webp" alt="" loading="lazy"><div><b data-t="mk3">채우고</b><span data-t="mk3s">콘텐츠팩을 하나씩 장착해요</span></div></li>
+    <li><img src="/assets/p-delivery-s.webp" alt="" loading="lazy"><div><b data-t="mk4">보내요</b><span data-t="mk4s">동작 시험을 통과한 비스킷만</span></div></li>
   </ol>
   <div class="cheer">
     <img src="/assets/p-together.webp" alt="" loading="lazy">
     <div class="cheer-copy">
-      <b>비스킷 응원하기</b>
-      <span>지금까지 <em id="cheerN">0</em>번의 응원</span>
-      <button class="btn-or" id="cheerBtn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>응원</button>
+      <b data-t="cheerT">비스킷 응원하기</b>
+      <span data-t="cheerN">지금까지 <em id="cheerN">0</em>번의 응원</span>
+      <button class="btn-or" id="cheerBtn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="cheerB">응원</span></button>
     </div>
   </div>
   <footer class="foot">
-    <p>BEESKIT S1 렌더 이미지는 컨셉 이미지입니다. 실제 제품은 색상·질감·세부 형태가 다소 다를 수 있습니다.</p>
+    <p data-t="render">BEESKIT S1 렌더 이미지는 컨셉 이미지입니다. 실제 제품은 색상·질감·세부 형태가 다소 다를 수 있습니다.</p>
     <p>© 2026 오렌지AI · <a href="https://oranzie.com" target="_blank" rel="noopener">ORANZIE</a></p>
   </footer>
 </section>
 
 <!-- ============ TAB BAR ============ -->
 <nav class="tabbar" id="tabbar" aria-label="메뉴">
-  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>홈</span></button>
-  <button data-go="msg"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>메시지</span><i class="dot"></i></button>
-  <button data-go="theme"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>테마곡</span></button>
-  <button data-go="mall"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>몰</span></button>
-  <button data-go="about"><svg viewBox="0 0 24 24"><path d="M4 17V8l4.5 4L12 6l3.5 6L20 8v9z"/></svg><span>비스킷</span></button>
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="tHome">홈</span></button>
+  <button data-go="msg"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="tMsg">메시지</span><i class="dot"></i></button>
+  <button data-go="theme"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-t="tTheme">테마곡</span></button>
+  <button data-go="mall"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="tMall">몰</span></button>
+  <button data-go="about"><svg viewBox="0 0 24 24"><path d="M4 17V8l4.5 4L12 6l3.5 6L20 8v9z"/></svg><span data-t="tAbout">비스킷</span></button>
 </nav>
 
 <!-- mini player -->
-<button class="mini" id="mini" hidden><img src="/assets/p-theme-s.webp" alt=""><span><b>오렌지링</b><small id="miniT">BEESKIT</small></span><i id="miniIc"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i></button>
+<button class="mini" id="mini" hidden><img src="/assets/p-theme-s.webp" alt=""><span><b data-t="song">오렌지링</b><small id="miniT">BEESKIT</small></span><i id="miniIc"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i></button>
 </div>
 
 <!-- sheets & overlays -->
-<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-card" id="sheetCard"></div></div>
-<div class="story" id="story" hidden><div class="story-bar" id="storyBar"></div><img id="storyImg" alt=""><div class="story-cap" id="storyCap"></div><button class="ic-btn story-x" data-close-story aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="story-nav prev" aria-label="이전"></button><button class="story-nav next" aria-label="다음"></button></div>
+<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-card" id="sheetCard"><button class="sheet-grip" data-close aria-label="닫기"><i></i></button><div id="sheetBody"></div></div></div>
+<div class="story" id="story" hidden><div class="story-bg" id="storyBg"></div><div class="story-bar" id="storyBar"></div><img id="storyImg" alt=""><div class="story-cap" id="storyCap"></div><button class="ic-btn story-x" data-close-story aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="story-nav prev" aria-label="이전"></button><button class="story-nav next" aria-label="다음"></button></div>
 <div class="viz" id="viz" hidden><button class="ic-btn viz-x" id="vizX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><video id="vid" playsinline controls preload="none" poster="/assets/vposter.webp"></video></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/app.js"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>

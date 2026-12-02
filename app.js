@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol1 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol5 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -6,19 +6,50 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var store={get:function(k,d){try{var v=localStorage.getItem('bk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('bk_'+k,JSON.stringify(v))}catch(e){}}};
 var APPLY='https://oranzie.com/beeskit-apply';
 var A='/assets/';
+var LANG=window.LANG||'ko',L=window.L||function(k){return k};
+
+/* ---------- 언어 적용 ---------- */
+$$('[data-t]').forEach(function(el){el.innerHTML=L(el.getAttribute('data-t'))});
+$$('[data-tp]').forEach(function(el){el.setAttribute('placeholder',L(el.getAttribute('data-tp')))});
+$$('[data-tq]').forEach(function(el){el.setAttribute('data-q',L(el.getAttribute('data-tq')))});
+$$('[data-close],.story-x,.viz-x').forEach(function(el){if(el.hasAttribute('aria-label'))el.setAttribute('aria-label',L('close'))});
 
 /* ---------- toast ---------- */
 var tt;
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
 
+/* ---------- 단계(뒤로 가기) ---------- */
+// 창이 열릴 때마다 기록을 하나 남기고, 뒤로 가기는 맨 위 창 하나만 닫음
+var layers=[];
+function lockScroll(){document.body.style.overflow=layers.length?'hidden':''}
+function openLayer(name,closeFn){
+  layers.push({name:name,close:closeFn});lockScroll();
+  try{history.pushState({t:cur,l:layers.length},'')}catch(e){}
+}
+function isTop(name){return layers.length&&layers[layers.length-1].name===name}
+function requestClose(name){if(isTop(name))history.back()}
+function dropLayer(name){ // 기록은 그대로 두고 화면만 정리(다음 이동이 그 자리를 덮어씀)
+  for(var i=layers.length-1;i>=0;i--){if(layers[i].name===name){var x=layers.splice(i,1)[0];x.close();break}}
+  lockScroll();
+}
+window.addEventListener('popstate',function(e){
+  if(layers.length){var x=layers.pop();x.close();lockScroll();return}
+  var t=(e.state&&e.state.t)||'home';go(t,'pop');
+});
+
 /* ---------- tabs ---------- */
 var cur='home';
-function go(v){
-  if(v===cur){window.scrollTo({top:0,behavior:'smooth'});return}
+function go(v,mode){
+  if(v===cur&&mode!=='pop'){window.scrollTo({top:0,behavior:'smooth'});return}
   $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
   $$('#tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});
   cur=v;window.scrollTo(0,0);updMini();
-  if(history.replaceState)history.replaceState(null,'',v==='home'?'/':'#'+v);
+  var url=v==='home'?location.pathname:'#'+v;
+  try{
+    if(mode==='pop'){}
+    else if(mode==='replace')history.replaceState({t:v},'',url);
+    else history.pushState({t:v},'',url);
+  }catch(e){}
 }
 document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
 
@@ -31,77 +62,146 @@ var MK={
  key:function(){return '<svg viewBox="0 0 200 200"><circle cx="100" cy="34" r="16" fill="none" stroke="#d9cbb6" stroke-width="5"/><path d="M100 50v14" stroke="#d9cbb6" stroke-width="4"/><rect x="58" y="62" width="84" height="112" rx="28" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>'+bot(70,70,60)+'</svg>'},
  sticker:function(){return '<svg viewBox="0 0 200 200"><rect x="36" y="44" width="110" height="130" rx="14" fill="#efe6d8" transform="rotate(-8 90 110)"/><rect x="54" y="30" width="110" height="130" rx="14" fill="#fff8ee"/><circle cx="84" cy="64" r="22" fill="#ff8a2a"/>'+bot(70,46,28)+'<circle cx="134" cy="66" r="16" fill="#ffd2a1"/><path d="M128 66l4 4 8-8" stroke="#120d0a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="66" y="98" width="86" height="20" rx="10" fill="#120d0a"/><text x="109" y="112" text-anchor="middle" font-size="9" font-weight="900" letter-spacing="2" fill="#ff8a2a" font-family="sans-serif">BEESKIT</text><path d="M80 134l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ffb366"/><circle cx="134" cy="140" r="14" fill="none" stroke="#ff8a2a" stroke-width="5"/></svg>'}
 };
+// 상품: c = 분류 번호(L('cats')의 순서), t = 언어별 [이름, 한 줄, 설명, 옵션]
+var PT={
+ s1:{ko:['BEESKIT S1','오렌지의 첫 번째 로봇 · 오직 33대','높이 20cm, 빛나는 눈과 왕관을 가진 탁상 로봇. 한 대씩 만들어 12월 25일부터 차례로 보내 드려요.',['오렌지','33대 한정']],
+     en:['BEESKIT S1','ORANZIE’s first robot · Only 33 made','A 20cm desk robot with glowing eyes and a crown. Each one is built by hand and ships in turn from December 25.',['Orange','Limited to 33']],
+     ja:['BEESKIT S1','ORANZIE初のロボット · わずか33台','高さ20cm、光る目と王冠を持つ卓上ロボット。一台ずつ作り、12月25日から順番にお届けします。',['オレンジ','33台限定']]},
+ tee:{ko:['오렌지링 티셔츠','코튼 반팔 · 크림','가슴에 비스킷과 BEESKIT 글자를 새긴 데일리 반팔 티셔츠.',['S','M','L','XL']],
+      en:['Orange Ring T-shirt','Cotton tee · Cream','An everyday tee with BEESKIT and its name on the chest.',['S','M','L','XL']],
+      ja:['オレンジリング Tシャツ','コットン半袖 · クリーム','胸にビスキットとBEESKITの文字を入れたデイリーTシャツ。',['S','M','L','XL']]},
+ hood:{ko:['비스킷 후드','기모 후드 · 오렌지','비스킷 컬러 그대로의 오렌지 후드. 겨울 내내 함께해요.',['M','L','XL']],
+       en:['BEESKIT Hoodie','Fleece hoodie · Orange','An orange hoodie in BEESKIT’s own color. Your winter companion.',['M','L','XL']],
+       ja:['ビスキット パーカー','裏起毛パーカー · オレンジ','ビスキットカラーそのままのオレンジパーカー。冬じゅう一緒に。',['M','L','XL']]},
+ mug:{ko:['오렌지링 머그컵','세라믹 · 350ml','아침마다 비스킷과 눈을 맞추는 세라믹 머그컵.',['350ml']],
+      en:['Orange Ring Mug','Ceramic · 350ml','A ceramic mug for meeting BEESKIT’s eyes every morning.',['350ml']],
+      ja:['オレンジリング マグカップ','セラミック · 350ml','毎朝ビスキットと目が合うセラミックマグ。',['350ml']]},
+ key:{ko:['비스킷 아크릴 키링','투명 아크릴 · 6cm','가방에 달고 다니는 작은 비스킷.',['6cm']],
+      en:['BEESKIT Acrylic Keyring','Clear acrylic · 6cm','A tiny BEESKIT to hang on your bag.',['6cm']],
+      ja:['ビスキット アクリルキーホルダー','クリアアクリル · 6cm','バッグにつけて持ち歩く小さなビスキット。',['6cm']]},
+ sticker:{ko:['스티커팩','8종 · 방수 비닐','노트북과 다이어리를 위한 비스킷 스티커 8종.',['8종 1세트']],
+          en:['Sticker Pack','8 designs · Waterproof vinyl','Eight BEESKIT stickers for your laptop and planner.',['Set of 8']],
+          ja:['ステッカーパック','8種 · 防水ビニール','ノートPCや手帳に貼れるビスキットステッカー8種。',['8種1セット']]},
+ poster:{ko:['오렌지링 포스터','A2 · 무광 아트지','오렌지링 아치 아래의 비스킷. 방 한쪽을 밝혀 주는 포스터.',['A2']],
+         en:['Orange Ring Poster','A2 · Matte art paper','BEESKIT under the Orange Ring arch. A poster to light up your room.',['A2']],
+         ja:['オレンジリング ポスター','A2 · マットアート紙','オレンジリングのアーチの下のビスキット。お部屋を明るくするポスター。',['A2']]}
+};
 var P=[
- {id:'s1',cat:'로봇',name:'BEESKIT S1',sub:'오렌지의 첫 번째 로봇 · 오직 33대',tag:'ONLY 33',img:A+'c-main.webp',desc:'높이 20cm, 빛나는 눈과 왕관을 가진 탁상 로봇. 한 대씩 만들어 12월 25일부터 차례로 보내 드려요.',opts:['오렌지','33대 한정'],apply:1},
- {id:'tee',cat:'의류',name:'오렌지링 티셔츠',sub:'코튼 반팔 · 크림',tag:'NEW',svg:MK.tee('c'),desc:'가슴에 비스킷과 BEESKIT 글자를 새긴 데일리 반팔 티셔츠.',opts:['S','M','L','XL']},
- {id:'hood',cat:'의류',name:'비스킷 후드',sub:'기모 후드 · 오렌지',svg:MK.hood(),desc:'비스킷 컬러 그대로의 오렌지 후드. 겨울 내내 함께해요.',opts:['M','L','XL']},
- {id:'mug',cat:'라이프',name:'오렌지링 머그컵',sub:'세라믹 · 350ml',svg:MK.mug(),desc:'아침마다 비스킷과 눈을 맞추는 세라믹 머그컵.',opts:['350ml']},
- {id:'key',cat:'컬렉션',name:'비스킷 아크릴 키링',sub:'투명 아크릴 · 6cm',svg:MK.key(),desc:'가방에 달고 다니는 작은 비스킷.',opts:['6cm']},
- {id:'sticker',cat:'컬렉션',name:'스티커팩',sub:'8종 · 방수 비닐',svg:MK.sticker(),desc:'노트북과 다이어리를 위한 비스킷 스티커 8종.',opts:['8종 1세트']},
- {id:'poster',cat:'컬렉션',name:'오렌지링 포스터',sub:'A2 · 무광 아트지',img:A+'p-arch-s.webp',cover:1,desc:'오렌지링 아치 아래의 비스킷. 방 한쪽을 밝혀 주는 포스터.',opts:['A2']}
+ {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp',apply:1},
+ {id:'tee',c:2,tag:'NEW',svg:MK.tee('c')},
+ {id:'hood',c:2,svg:MK.hood()},
+ {id:'mug',c:3,svg:MK.mug()},
+ {id:'key',c:4,svg:MK.key()},
+ {id:'sticker',c:4,svg:MK.sticker()},
+ {id:'poster',c:4,img:A+'p-arch-s.webp',cover:1}
 ];
+P.forEach(function(p){var t=PT[p.id][LANG]||PT[p.id].ko;p.name=t[0];p.sub=t[1];p.desc=t[2];p.opts=t[3]});
+var CATS=L('cats');
+function price(p){return p.apply?L('priceS1'):L('priceTBA')}
 function pimg(p){
   if(p.svg)return p.svg;
   if(p.id==='s1')return '<span style="position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 55%,#ffb366,#ff8a2a 45%,#6a2c0e 100%)"></span><img src="'+p.img+'" alt="" loading="lazy" style="position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:auto;height:80%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))">';
   return '<img src="'+p.img+'" alt="" loading="lazy">';
 }
 function card(p){
-  return '<button class="pc" data-p="'+p.id+'"><div class="pimg">'+pimg(p)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><div class="pinfo"><b>'+p.name+'</b><span>'+p.sub+'</span><span class="price">Price –</span></div></button>';
+  return '<button class="pc" data-p="'+p.id+'"><div class="pimg">'+pimg(p)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><div class="pinfo"><b>'+p.name+'</b><span>'+p.sub+'</span><span class="price'+(p.apply?'':' tba')+'">'+price(p)+'</span></div></button>';
 }
-var CATS=['전체','로봇','의류','라이프','컬렉션'],cat='전체';
-function renderGrid(){$('#grid').innerHTML=P.filter(function(p){return p.id!=='s1'&&(cat==='전체'||p.cat===cat)}).map(card).join('')||'<p class="mu" style="grid-column:1/-1;padding:20px 0;text-align:center">위의 BEESKIT S1을 눌러 주세요</p>'}
-$('#cats').innerHTML=CATS.map(function(c){return '<button class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c+'</button>'}).join('');
-$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$$('#cats button').forEach(function(x){x.classList.toggle('on',x===b)});renderGrid()});
+var cat=0;
+function renderGrid(){$('#grid').innerHTML=P.filter(function(p){return p.id!=='s1'&&(cat===0||p.c===cat)}).map(card).join('')||'<p class="mu" style="grid-column:1/-1;padding:20px 0;text-align:center">'+L('gridEmpty')+'</p>'}
+$('#cats').innerHTML=CATS.map(function(c,i){return '<button class="'+(i===cat?'on':'')+'" data-c="'+i+'">'+c+'</button>'}).join('');
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;$$('#cats button').forEach(function(x){x.classList.toggle('on',x===b)});renderGrid()});
 renderGrid();
 $('#homeMall').innerHTML=P.map(card).join('');
 
-/* ---------- sheet ---------- */
-function openSheet(h){$('#sheetCard').innerHTML=h;$('#sheet').hidden=false;document.body.style.overflow='hidden'}
-function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
-$('#sheet').addEventListener('click',function(e){
+/* ---------- sheet (상품 창 · 통화 Hold) ---------- */
+var sheet=$('#sheet'),sc=$('#sheetCard');
+function openSheet(h){
+  $('#sheetBody').innerHTML=h;sc.scrollTop=0;sc.style.transform='';sc.classList.remove('out');sheet.hidden=false;
+  if(!isTop('sheet'))openLayer('sheet',hideSheet);
+}
+function hideSheet(){sheet.hidden=true;sc.style.transform='';sc.style.transition=''}
+function closeSheet(){requestClose('sheet')}
+sheet.addEventListener('click',function(e){
+  if(drag.moved){drag.moved=false;return}
   if(e.target.closest('[data-close]'))return closeSheet();
   var n=e.target.closest('[data-notify]');
-  if(n){var l=store.get('notify',[]),id=n.dataset.notify;if(l.indexOf(id)<0){l.push(id);store.set('notify',l)}n.textContent='알림 신청 완료';n.disabled=true;toast('출시 소식을 가장 먼저 알려 드릴게요')}
+  if(n){var l=store.get('notify',[]),id=n.dataset.notify;if(l.indexOf(id)<0){l.push(id);store.set('notify',l)}n.textContent=L('notified');n.disabled=true;toast(L('notifyToast'))}
 });
+// 쓸어내려 닫기 (터치 · 마우스 공통)
+var drag={on:false,y0:0,dy:0,t0:0,moved:false};
+function dStart(y,target){
+  if(target.closest('a,button:not(.sheet-grip),input'))return;
+  if(sc.scrollTop>2&&!target.closest('.sheet-grip'))return;
+  drag.on=true;drag.y0=y;drag.dy=0;drag.t0=Date.now();drag.moved=false;sc.style.transition='none';
+}
+function dMove(y,ev){
+  if(!drag.on)return;drag.dy=Math.max(0,y-drag.y0);
+  if(drag.dy>4){drag.moved=true;if(ev&&ev.cancelable)ev.preventDefault()}
+  sc.style.transform='translate(-50%,'+drag.dy+'px)';
+}
+function dEnd(){
+  if(!drag.on)return;drag.on=false;sc.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';
+  var fast=drag.dy>40&&(Date.now()-drag.t0)<260;
+  if(drag.dy>110||fast){sc.style.transform='translate(-50%,100%)';setTimeout(closeSheet,220)}
+  else{sc.style.transform='';}
+  setTimeout(function(){drag.moved=false},50);
+}
+sc.addEventListener('touchstart',function(e){dStart(e.touches[0].clientY,e.target)},{passive:true});
+sc.addEventListener('touchmove',function(e){dMove(e.touches[0].clientY,e)},{passive:false});
+sc.addEventListener('touchend',dEnd);sc.addEventListener('touchcancel',dEnd);
+sc.addEventListener('mousedown',function(e){if(e.button===0)dStart(e.clientY,e.target)});
+window.addEventListener('mousemove',function(e){if(drag.on)dMove(e.clientY,null)});
+window.addEventListener('mouseup',dEnd);
+
 function showProduct(id){
   var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var noted=store.get('notify',[]).indexOf(id)>=0;
-  var btn=p.apply?'<a class="btn-or" href="'+APPLY+'" target="_blank" rel="noopener">구입 신청하기 ›</a>':'<button class="btn-or" data-notify="'+p.id+'"'+(noted?' disabled':'')+'>'+(noted?'알림 신청 완료':'출시 알림 받기')+'</button>';
-  openSheet('<div class="sd-img" style="position:relative">'+pimg(p)+'</div><span class="eyebrow or sd-cat">'+p.cat+'</span><h3 class="sd-name">'+p.name+'</h3><p class="sd-desc">'+p.desc+'</p><div class="sd-price">Price –</div><div class="sd-opts">'+p.opts.map(function(o){return '<span>'+o+'</span>'}).join('')+'</div>'+btn);
+  var btn=p.apply?'<a class="btn-or" href="'+APPLY+'" target="_blank" rel="noopener">'+L('apply')+'</a>':'<span class="sd-soon">'+L('soon')+'</span><button class="btn-or" data-notify="'+p.id+'"'+(noted?' disabled':'')+'>'+(noted?L('notified'):L('notify'))+'</button>';
+  openSheet('<div class="sd-img" style="position:relative">'+pimg(p)+'</div><span class="eyebrow or sd-cat">'+CATS[p.c]+'</span><h3 class="sd-name">'+p.name+'</h3><p class="sd-desc">'+p.desc+'</p><div class="sd-price'+(p.apply?'':' tba')+'">'+price(p)+'</div><div class="sd-opts">'+p.opts.map(function(o){return '<span>'+o+'</span>'}).join('')+'</div>'+btn);
 }
 document.addEventListener('click',function(e){var c=e.target.closest('[data-p]');if(c)showProduct(c.dataset.p)});
 $('#s1Card').addEventListener('click',function(){showProduct('s1')});
 
 /* ---------- stories ---------- */
-var ST=[
- ['blueprint','설계도','오직 33대를 위해 그린 선'],
- ['xmas','크리스마스','12월 25일, 첫 비스킷이 출발해요'],
- ['gift','선물','상자를 여는 순간을 위해'],
- ['delivery','배송','동작 시험을 통과한 비스킷만'],
- ['theme','테마곡','오렌지링, 비스킷의 첫 노래'],
- ['message','메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],
- ['room','비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],
- ['factory','공방','금형 없이 한 대씩'],
- ['letter','편지','크리스마스에 열리는 편지'],
- ['together','함께','33명의 주인과 33대의 비스킷']
-];
+var STT={
+ ko:{blueprint:['설계도','오직 33대를 위해 그린 선'],xmas:['크리스마스','12월 25일, 첫 비스킷이 출발해요'],gift:['선물','상자를 여는 순간을 위해'],delivery:['배송','동작 시험을 통과한 비스킷만'],theme:['테마곡','오렌지링, 비스킷의 첫 노래'],message:['메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],room:['비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],factory:['공방','금형 없이 한 대씩'],letter:['편지','크리스마스에 열리는 편지'],together:['함께','33명의 주인과 33대의 비스킷']},
+ en:{blueprint:['Blueprint','Lines drawn for only 33'],xmas:['Christmas','December 25 — the first BEESKITs set off'],gift:['Gift','For the moment the box opens'],delivery:['Delivery','Only units that pass every test'],theme:['Theme song','Orange Ring, BEESKIT’s first song'],message:['Messages','Once a day, BEESKIT says hello first'],room:['BEESKIT’s room','On an orange-lit desk, where BEESKIT lives'],factory:['Workshop','No molds, one at a time'],letter:['Letter','A letter that opens on Christmas'],together:['Together','33 owners, 33 BEESKITs']},
+ ja:{blueprint:['設計図','33台のためだけに引いた線'],xmas:['クリスマス','12月25日、最初のビスキットが出発します'],gift:['プレゼント','箱を開けるその瞬間のために'],delivery:['お届け','動作テストに合格したビスキットだけ'],theme:['テーマ曲','オレンジリング、ビスキットの初めての歌'],message:['メッセージ','一日一回、ビスキットから話しかけます'],room:['ビスキットの部屋','オレンジ色の机の上、ビスキットの住む場所'],factory:['工房','金型なしで一台ずつ'],letter:['手紙','クリスマスに開く手紙'],together:['いっしょに','33人のオーナーと33台のビスキット']}
+};
+var STK=['blueprint','xmas','gift','delivery','theme','message','room','factory','letter','together'];
+var ST=STK.map(function(k){var t=(STT[LANG]||STT.ko)[k];return [k,t[0],t[1]]});
 var seen=store.get('seen2',[]);
 function renderStories(){$('#stories').innerHTML=ST.map(function(s,i){return '<button class="st'+(seen.indexOf(i)>=0?' seen':'')+'" data-st="'+i+'"><i><img src="'+A+'st-'+s[0]+'.webp" alt="" loading="lazy"></i><span>'+s[1]+'</span></button>'}).join('')}
 renderStories();
-var si=0,stT;
+var si=0,stT,stTok=0,storyImg=$('#storyImg');
+function preload(i){if(i>=0&&i<ST.length){var im=new Image();im.src=A+'p-'+ST[i][0]+'.webp'}}
 function showStory(i){
-  if(i<0)i=0;if(i>=ST.length)return closeStory();
-  si=i;var s=ST[i];
-  $('#storyImg').src=A+'p-'+s[0]+'.webp';
+  if(i<0)i=0;if(i>=ST.length){requestClose('story');return}
+  si=i;var s=ST[i],tok=++stTok;clearTimeout(stT);
+  var thumb=A+'st-'+s[0]+'.webp',full=A+'p-'+s[0]+'.webp';
+  // 작은 사진을 먼저 깔아 검은 화면이 보이지 않게 하고, 큰 사진이 뜬 뒤부터 5초를 셈
+  $('#storyBg').style.backgroundImage='url('+thumb+')';
+  storyImg.classList.remove('ready');
   $('#storyCap').innerHTML='<b>'+s[1]+'</b><span>'+s[2]+'</span>';
-  $('#storyBar').innerHTML=ST.map(function(_,k){return '<i class="'+(k<i?'done':k===i?'cur':'')+'"><b></b></i>'}).join('');
+  $('#storyBar').innerHTML=ST.map(function(_,k){return '<i class="'+(k<i?'done':'')+'"><b></b></i>'}).join('');
   if(seen.indexOf(i)<0){seen.push(i);store.set('seen2',seen)}
-  clearTimeout(stT);stT=setTimeout(function(){showStory(si+1)},5000);
+  var im=new Image(),started=false;
+  function start(ok){
+    if(tok!==stTok||started)return;started=true;
+    storyImg.src=ok?full:thumb;if(ok)$('#storyBg').style.backgroundImage='url('+full+')';
+    storyImg.classList.add('ready');
+    var bar=$('#storyBar').children[i];if(bar)bar.className='cur';
+    stT=setTimeout(function(){showStory(si+1)},5000);
+    preload(i+1);
+  }
+  im.onload=function(){start(true)};im.onerror=function(){start(false)};
+  setTimeout(function(){start(false)},6000); // 너무 늦으면 작은 사진으로 진행
+  im.src=full;
 }
-function closeStory(){clearTimeout(stT);$('#story').hidden=true;document.body.style.overflow='';renderStories()}
-$('#stories').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;$('#story').hidden=false;document.body.style.overflow='hidden';showStory(+b.dataset.st)});
+function hideStory(){stTok++;clearTimeout(stT);$('#story').hidden=true;renderStories()}
+$('#stories').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;$('#story').hidden=false;openLayer('story',hideStory);showStory(+b.dataset.st)});
 $('#story').addEventListener('click',function(e){
-  if(e.target.closest('[data-close-story]'))return closeStory();
+  if(e.target.closest('[data-close-story]'))return requestClose('story');
   if(e.target.closest('.story-nav.prev'))return showStory(si-1);
   if(e.target.closest('.story-nav.next'))return showStory(si+1);
 });
@@ -110,7 +210,7 @@ $('#story').addEventListener('click',function(e){
 var au=$('#audio'),seek=$('#seek'),vt=$('#v-theme');
 function fmt(t){t=Math.max(0,t|0);return (t/60|0)+':'+('0'+t%60).slice(-2)}
 function setPlaying(on){vt.classList.toggle('playing',on);$('#miniIc').innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';updMini()}
-function toggle(){if(au.paused){au.play().catch(function(){toast('재생을 시작하지 못했어요. 다시 눌러 주세요')})}else au.pause()}
+function toggle(){if(au.paused){au.play().catch(function(){toast(L('playFail'))})}else au.pause()}
 $('#playBtn').addEventListener('click',toggle);
 $('#back10').addEventListener('click',function(){au.currentTime=Math.max(0,au.currentTime-10)});
 $('#fwd10').addEventListener('click',function(){au.currentTime=Math.min(au.duration||177,au.currentTime+10)});
@@ -128,40 +228,48 @@ $('#mini').addEventListener('click',function(e){if(e.target.closest('#miniIc')){
 
 /* ---------- visualizer ---------- */
 var vid=$('#vid');
+function hideViz(){vid.pause();$('#viz').hidden=true}
 $('#vizBtn').addEventListener('click',function(){
   if(!au.paused)au.pause();
   if(!vid.getAttribute('src'))vid.src=A+'visualizer.mp4';
-  $('#viz').hidden=false;document.body.style.overflow='hidden';
+  $('#viz').hidden=false;openLayer('viz',hideViz);
   vid.play().catch(function(){});
 });
-$('#vizX').addEventListener('click',function(){vid.pause();$('#viz').hidden=true;document.body.style.overflow=''});
+$('#vizX').addEventListener('click',function(){requestClose('viz')});
 
 /* ---------- chat ---------- */
-function now(){var d=new Date(),h=d.getHours();return (h<12?'오전 ':'오후 ')+((h%12)||12)+':'+('0'+d.getMinutes()).slice(-2)}
+function now(){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),h12=(h%12)||12;
+  if(LANG==='en')return h12+':'+m+(h<12?' AM':' PM');if(LANG==='ja')return (h<12?'午前':'午後')+h12+':'+m;return (h<12?'오전 ':'오후 ')+h12+':'+m}
 var AV='<div class="avatar"><img src="'+A+'c-front.webp" alt=""></div>';
-var SCRIPT=[
- {t:'text',v:'안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.'},
- {t:'img',v:'p-room-s'},
- {t:'text',v:'여기가 내 방이야. 책상 위가 제일 좋아.'},
- {t:'song'},
- {t:'text',v:'테마곡 들어 봤어? 오렌지링!'}
-];
+var CH={
+ ko:{script:['안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.','여기가 내 방이야. 책상 위가 제일 좋아.','테마곡 들어 봤어? 오렌지링!'],
+     song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 티셔츠, 후드, 머그컵, 키링, 스티커, 포스터까지.',xmas:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
+     def:['음… 아직 배우는 중이라 다 알아듣진 못해.\n대신 아래 버튼으로 물어봐 줄래?','그 얘기 기억해 둘게!\n오렌지 친구들이 나를 계속 새로 가르쳐 주고 있거든.']},
+ en:{script:['Hi! I’m BEESKIT 🧡\nThe first robot born at ORANZIE.','This is my room. The desk is my favorite spot.','Have you heard my theme song? Orange Ring!'],
+     song:'This is my theme song, Orange Ring! Let’s chat while it plays 🎵',count:'Only 33 of me will ever be made.\nEach one is finished by hand and goes to just 33 people.',goods:'My goods are in the mall! T-shirt, hoodie, mug, keyring, stickers and a poster.',xmas:'The first BEESKITs set off on December 25.\nI’ll leave a letter in this room that day 🎁',hi:'Nice to meet you! How was your day?',thx:'Hehe, my eyes just got brighter ✨\nThank you too!',
+     def:['Hmm… I’m still learning, so I don’t get everything yet.\nCould you ask with the buttons below?','I’ll remember that!\nMy friends at ORANZIE keep teaching me new things.']},
+ ja:{script:['こんにちは!ぼくはビスキット 🧡\nORANZIEで生まれた最初のロボットだよ。','ここがぼくの部屋。机の上がいちばん好き。','テーマ曲、聴いてくれた?オレンジリング!'],
+     song:'ぼくのテーマ曲、オレンジリングだよ!聴きながらお話ししよう 🎵',count:'ぼくはたった33台だけ作られるんだ。\n一台ずつ手で仕上げて、33人だけに届くよ。',goods:'モールにぼくのグッズがあるよ!Tシャツ、パーカー、マグ、キーホルダー、ステッカー、ポスターまで。',xmas:'12月25日に最初のビスキットたちが出発するんだ。\nその日、この部屋に手紙もひとつ置いておくね 🎁',hi:'会えてうれしい!今日はどんな一日だった?',thx:'えへへ、目がもっと明るくなったよ ✨\nぼくもありがとう!',
+     def:['うーん…まだ勉強中だから、全部はわからないんだ。\n下のボタンで聞いてくれる?','その話、覚えておくね!\nORANZIEの仲間がぼくに新しいことを教えてくれてるんだ。']}
+};
+var C=CH[LANG]||CH.ko;
+var SCRIPT=[{t:'text',v:C.script[0]},{t:'img',v:'p-room-s'},{t:'text',v:C.script[1]},{t:'song'},{t:'text',v:C.script[2]}];
 var hist=store.get('chat',null);
 var REPLY=[
- [/노래|테마|오렌지링|음악|곡/,[{t:'text',v:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵'},{t:'song'}]],
- [/몇|33|한정|대수/,[{t:'text',v:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.'},{t:'s1'}]],
- [/굿즈|몰|티셔츠|후드|머그|키링|스티커|포스터|사고|살래|구매|구입/,[{t:'text',v:'몰에 내 굿즈가 있어! 티셔츠, 후드, 머그컵, 키링, 스티커, 포스터까지.'},{t:'mall'}]],
- [/크리스마스|12|25|성탄|선물|편지/,[{t:'img',v:'p-xmas-s'},{t:'text',v:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁'}]],
- [/안녕|하이|hi|hello|반가/i,[{t:'text',v:'반가워! 오늘 하루는 어땠어?'}]],
- [/고마|사랑|좋아|최고|귀여/,[{t:'text',v:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!'}]]
+ [/노래|테마|오렌지링|음악|곡|song|music|theme|orange ?ring|歌|曲|音楽|テーマ|オレンジリング/i,[{t:'text',v:C.song},{t:'song'}]],
+ [/몇|33|한정|대수|how many|limited|何台|限定/i,[{t:'text',v:C.count},{t:'s1'}]],
+ [/굿즈|몰|티셔츠|후드|머그|키링|스티커|포스터|사고|살래|구매|구입|goods|merch|mall|shop|shirt|hoodie|mug|key ?ring|sticker|poster|buy|グッズ|モール|シャツ|パーカー|マグ|キーホルダー|ステッカー|ポスター|買/i,[{t:'text',v:C.goods},{t:'mall'}]],
+ [/크리스마스|12|25|성탄|선물|편지|christmas|xmas|gift|letter|クリスマス|プレゼント|手紙/i,[{t:'img',v:'p-xmas-s'},{t:'text',v:C.xmas}]],
+ [/안녕|하이|hi|hello|hey|반가|こんにちは|こんばんは|おはよう|はじめまして|やあ/i,[{t:'text',v:C.hi}]],
+ [/고마|사랑|좋아|최고|귀여|thank|love|cute|awesome|ありがと|好き|かわいい|最高/i,[{t:'text',v:C.thx}]]
 ];
-var DEF=[[{t:'text',v:'음… 아직 배우는 중이라 다 알아듣진 못해.\n대신 아래 버튼으로 물어봐 줄래?'}],[{t:'text',v:'그 얘기 기억해 둘게!\n오렌지 친구들이 나를 계속 새로 가르쳐 주고 있거든.'}]];
+var DEF=[[{t:'text',v:C.def[0]}],[{t:'text',v:C.def[1]}]];
 function bubble(m){
   if(m.t==='text')return '<div class="bub">'+esc(m.v)+'</div>';
   if(m.t==='img')return '<div class="bub img"><img src="'+A+m.v+'.webp" alt="" loading="lazy"></div>';
-  if(m.t==='song')return '<div class="bub card"><img src="'+A+'p-theme-s.webp" alt=""><div class="cb"><b>오렌지링</b><small>테마곡 · 2분 57초</small></div><button class="cb-btn" data-act="song">▶ 지금 듣기</button></div>';
-  if(m.t==='s1')return '<div class="bub card"><img src="'+A+'p-gift-s.webp" alt="" style="display:none"><img src="'+A+'r-bokeh.webp" alt=""><div class="cb"><b>BEESKIT S1</b><small>오직 33대 · Price –</small></div><button class="cb-btn" data-act="s1">자세히 보기</button></div>';
-  if(m.t==='mall')return '<div class="bub card"><img src="'+A+'p-gift-s.webp" alt=""><div class="cb"><b>BEESKIT MALL</b><small>공식 굿즈 7종</small></div><button class="cb-btn" data-act="mall">몰 둘러보기</button></div>';
+  if(m.t==='song')return '<div class="bub card"><img src="'+A+'p-theme-s.webp" alt=""><div class="cb"><b>'+L('song')+'</b><small>'+L('songCard')+'</small></div><button class="cb-btn" data-act="song">'+L('listen')+'</button></div>';
+  if(m.t==='s1')return '<div class="bub card"><img src="'+A+'r-bokeh.webp" alt=""><div class="cb"><b>BEESKIT S1</b><small>'+L('s1Card')+'</small></div><button class="cb-btn" data-act="s1">'+L('detail')+'</button></div>';
+  if(m.t==='mall')return '<div class="bub card"><img src="'+A+'p-gift-s.webp" alt=""><div class="cb"><b>BEESKIT MALL</b><small>'+L('mallCard')+'</small></div><button class="cb-btn" data-act="mall">'+L('mallGo')+'</button></div>';
   return '';
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -170,7 +278,7 @@ function addRow(m,save){
   r.innerHTML=(me?'':AV)+(me?'<div class="bub">'+esc(m.v)+'</div>':bubble(m))+'<time>'+(m.tm||'')+'</time>';
   $('#chat').appendChild(r);$('#chat').scrollTop=1e9;
   if(save){hist.push(m);if(hist.length>80)hist=hist.slice(-80);store.set('chat',hist)}
-  if(!me&&m.t==='text'){$('#lastLine').textContent=m.v.split('\n')[0];$('#lastTime').textContent=m.tm||'방금'}
+  if(!me&&m.t==='text'){$('#lastLine').textContent=m.v.split('\n')[0];$('#lastTime').textContent=m.tm||L('justNow')}
 }
 function botSay(list,cb){
   var i=0;
@@ -182,16 +290,17 @@ function botSay(list,cb){
   })();
 }
 var roomInit=false,busy=false;
+function hideRoom(){$('#room').hidden=true}
 function openRoom(){
-  $('#room').hidden=false;document.body.style.overflow='hidden';
+  $('#room').hidden=false;if(!isTop('room'))openLayer('room',hideRoom);
   store.set('read',1);$('#unread').hidden=true;$$('.tabbar .dot,.topbar .dot').forEach(function(d){d.hidden=true});
   if(roomInit)return;roomInit=true;
-  $('#chat').innerHTML='<span class="day">오늘</span>';
+  $('#chat').innerHTML='<span class="day">'+L('today')+'</span>';
   if(hist&&hist.length){hist.forEach(function(m){addRow(m,false)})}
   else{hist=[];busy=true;botSay(SCRIPT,function(){busy=false})}
 }
 $('#openRoom').addEventListener('click',openRoom);
-$('#roomBack').addEventListener('click',function(){$('#room').hidden=true;document.body.style.overflow=''});
+$('#roomBack').addEventListener('click',function(){requestClose('room')});
 function send(txt){
   txt=(txt||'').trim();if(!txt||busy)return;
   addRow({me:1,v:txt,tm:now()},true);
@@ -203,24 +312,26 @@ $('#composer').addEventListener('submit',function(e){e.preventDefault();var i=$(
 $('#quick').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)send(b.dataset.q)});
 $('#chat').addEventListener('click',function(e){
   var a=e.target.closest('[data-act]');if(!a)return;var v=a.dataset.act;
-  $('#room').hidden=true;document.body.style.overflow='';
-  if(v==='song'){go('theme');if(au.paused)toggle()}
-  else if(v==='mall')go('mall');
-  else if(v==='s1')showProduct('s1');
+  if(v==='s1'){showProduct('s1');return} // 대화방 위에 상품 창 → 뒤로 가기는 상품 창만 닫음
+  // 테마곡 · 몰로 갈 때는 대화방 기록 자리를 그 탭으로 바꿔 둠(뒤로 가기 = 대화방 열기 전 화면)
+  dropLayer('room');
+  if(v==='song'){go('theme','replace');if(au.paused)toggle()}
+  else if(v==='mall')go('mall','replace');
 });
-$('.composer .plus').addEventListener('click',function(){toast('사진 보내기는 곧 열려요')});
+$('.composer .plus').addEventListener('click',function(){toast(L('photoSoon'))});
 if(store.get('read',0)){$('#unread').hidden=true;$$('.tabbar .dot,.topbar .dot').forEach(function(d){d.hidden=true})}
 if(hist&&hist.length){var l=hist.filter(function(m){return !m.me&&m.t==='text'}).pop();if(l){$('#lastLine').textContent=l.v.split('\n')[0];$('#lastTime').textContent=l.tm||''}}
+else $('#lastLine').textContent=C.script[2];
 
 /* ---------- call: Hold ---------- */
 $$('[data-call]').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.call==='video';
-  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>지금은 '+(v?'영상':'음성')+' 통화 연결을 준비 중이에요.<br>비스킷이 곧 전화를 받을 수 있게 될 거예요.</p><button class="end" data-close aria-label="끊기"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
+  openSheet('<div class="hold"><div class="avatar"><img src="'+A+'c-front.webp" alt=""></div><span class="eyebrow">'+(v?'VIDEO CALL':'VOICE CALL')+'</span><b>HOLD</b><p>'+L(v?'holdVideo':'holdVoice')+'</p><button class="end" data-close aria-label="'+L('hangup')+'"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.4-1.6 2.3a12 12 0 0 0 7.2 7.2l2.3-1.6 3.4 2.6-1.3 3.1C11 20.3 3.7 13 3.5 4.8z"/></svg></button></div>');
 })});
 
 /* ---------- cheer ---------- */
 var BASE=1225,mine=store.get('cheer',0);
-function showCheer(){$('#cheerN').textContent=(BASE+mine).toLocaleString('ko-KR')}
+function showCheer(){var n=$('#cheerN');if(n)n.textContent=(BASE+mine).toLocaleString(LANG==='ko'?'ko-KR':LANG==='ja'?'ja-JP':'en-US')}
 showCheer();
 $('#cheerBtn').addEventListener('click',function(e){
   mine++;store.set('cheer',mine);showCheer();
@@ -233,7 +344,7 @@ $('#cheerBtn').addEventListener('click',function(e){
 (function(){
   var st=$('#heroStage');if(!st)return;
   // [아이템, 위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 반대편에서 출발해 서로 엇갈리며 자리 잡음
-  var L=[
+  var Lx=[
    ['poster',16,30,20,-8,'300px','-40px','24deg',.25],
    ['tee',84,25,21,8,'-300px','80px','-30deg',.35],
    ['hood',15,74,21,-7,'300px','-120px','28deg',.45],
@@ -242,18 +353,19 @@ $('#cheerBtn').addEventListener('click',function(e){
    ['sticker',70,93,14,-10,'-220px','-150px','-36deg',.75]
   ];
   var h='';
-  L.forEach(function(x){
+  Lx.forEach(function(x){
     var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]]('c');
     h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s">'+inner+'</div>';
   });
   h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp" alt="BEESKIT"><i class="eye"></i></div>';
   st.innerHTML=h;
-  window.__heroGo=function(){var hr=$('.hero');if(hr.classList.contains('go'))return;hr.classList.add('go');setTimeout(function(){hr.classList.add('lit')},2100)};
-  if(!$('#splash'))window.__heroGo();
+  var hr=$('.hero');hr.classList.add('go');setTimeout(function(){hr.classList.add('lit')},2100);
 })();
 
-/* ---------- esc / hash ---------- */
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('#viz').hidden)$('#vizX').click();else if(!$('#story').hidden)closeStory();else if(!$('#sheet').hidden)closeSheet();else if(!$('#room').hidden)$('#roomBack').click()});
-var h=location.hash.slice(1);if(['msg','theme','mall','about'].indexOf(h)>=0)go(h);
+/* ---------- esc / 처음 주소 ---------- */
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&layers.length)history.back()});
+var h0=location.hash.slice(1);
+try{history.replaceState({t:'home'},'',location.pathname)}catch(e){}
+if(['msg','theme','mall','about'].indexOf(h0)>=0)go(h0,'replace');
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 })();

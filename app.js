@@ -229,15 +229,6 @@ $('#cheerBtn').addEventListener('click',function(e){
   document.body.appendChild(h);setTimeout(function(){h.remove()},1000);
 });
 
-/* ---------- splash ---------- */
-(function(){
-  var sp=$('#splash');if(!sp)return;
-  var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(function(){sp.remove()},550);setTimeout(function(){window.__heroGo&&window.__heroGo()},150)}
-  var t0=Date.now();
-  window.addEventListener('load',function(){setTimeout(hide,Math.max(0,1100-(Date.now()-t0)))});
-  setTimeout(hide,2600);sp.addEventListener('click',hide);
-})();
-
 /* ---------- hero stage ---------- */
 (function(){
   var st=$('#heroStage');if(!st)return;

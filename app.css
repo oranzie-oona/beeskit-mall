@@ -320,9 +320,4 @@ svg{fill:currentColor}
 .hero.lit .it.main .halo{animation:haloglow 2.8s ease-in-out infinite}
 @keyframes eyeglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(.7)}}
 @keyframes haloglow{0%,100%{opacity:0}50%{opacity:1}}
-/* splash */
-.splash{position:fixed;inset:0;z-index:95;background:linear-gradient(180deg,#ffa04a,#e86816);display:flex;align-items:flex-end;justify-content:center;transition:opacity .5s ease}
-.splash::before{content:"";position:absolute;left:10%;right:10%;top:35%;bottom:-10%;background:radial-gradient(closest-side,rgba(255,214,160,.55),transparent);pointer-events:none}
-.splash img{position:relative;width:min(100vw,560px);height:auto}
-.splash.out{opacity:0;pointer-events:none}
 .hero:not(.go) .it{animation-play-state:paused}

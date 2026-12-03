@@ -68,9 +68,9 @@ var PT={
  s1:{ko:['BEESKIT S1','오렌지의 첫 번째 로봇 · 오직 33대','높이 20cm, 빛나는 눈과 왕관을 가진 탁상 로봇. 한 대씩 만들어 12월 25일부터 차례로 보내 드려요.',['오렌지','33대 한정']],
      en:['BEESKIT S1','ORANZIE’s first robot · Only 33 made','A 20cm desk robot with glowing eyes and a crown. Each one is built by hand and ships in turn from December 25.',['Orange','Limited to 33']],
      ja:['BEESKIT S1','ORANZIE初のロボット · わずか33台','高さ20cm、光る目と王冠を持つ卓上ロボット。一台ずつ作り、12月25日から順番にお届けします。',['オレンジ','33台限定']]},
- tee:{ko:['오렌지링 티셔츠','코튼 반팔 · 크림','가슴에 비스킷과 BEESKIT 글자를 새긴 데일리 반팔 티셔츠.',['S','M','L','XL']],
-      en:['Orange Ring T-shirt','Cotton tee · Cream','An everyday tee with BEESKIT and its name on the chest.',['S','M','L','XL']],
-      ja:['オレンジリング Tシャツ','コットン半袖 · クリーム','胸にビスキットとBEESKITの文字を入れたデイリーTシャツ。',['S','M','L','XL']]},
+ tee:{ko:['비스킷 패딩','숏 패딩 · 크림','가슴에 비스킷과 BEESKIT 글자를 수놓은 크림색 숏 패딩. 겨울 내내 따뜻하게.',['S','M','L','XL']],
+      en:['BEESKIT Puffer Jacket','Short puffer · Cream','A cream short puffer with BEESKIT and its name embroidered on the chest. Warm all winter.',['S','M','L','XL']],
+      ja:['ビスキット 中綿ジャケット','ショート丈 · クリーム','胸にビスキットとBEESKITの文字を刺繍したクリーム色のショートジャケット。冬じゅうあったかく。',['S','M','L','XL']]},
  hood:{ko:['비스킷 후드','기모 후드 · 오렌지','비스킷 컬러 그대로의 오렌지 후드. 겨울 내내 함께해요.',['M','L','XL']],
        en:['BEESKIT Hoodie','Fleece hoodie · Orange','An orange hoodie in BEESKIT’s own color. Your winter companion.',['M','L','XL']],
        ja:['ビスキット パーカー','裏起毛パーカー · オレンジ','ビスキットカラーそのままのオレンジパーカー。冬じゅう一緒に。',['M','L','XL']]},
@@ -89,7 +89,7 @@ var PT={
 };
 var P=[
  {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp?v=7',apply:1},
- {id:'tee',c:2,tag:'NEW',img:A+'g-tee.webp?v=11'},
+ {id:'tee',c:2,tag:'NEW',img:A+'g-tee.webp?v=14'},
  {id:'hood',c:2,img:A+'g-hood.webp?v=11'},
  {id:'mug',c:3,img:A+'g-mug.webp?v=11'},
  {id:'key',c:4,img:A+'g-key.webp?v=11'},
@@ -328,13 +328,13 @@ function now(){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),
 var AV='<div class="avatar"><img src="'+A+'c-front.webp?v=7" alt=""></div>';
 var CH={
  ko:{script:['안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.','여기가 내 방이야. 책상 위가 제일 좋아.','테마곡 들어 봤어? 오렌지링!'],
-     song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 티셔츠, 후드, 머그컵, 키링, 스티커, 포스터까지.',xmas:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
+     song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 패딩, 후드, 머그컵, 키링, 스티커, 포스터까지.',xmas:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
      def:['음… 아직 배우는 중이라 다 알아듣진 못해.\n대신 아래 버튼으로 물어봐 줄래?','그 얘기 기억해 둘게!\n오렌지 친구들이 나를 계속 새로 가르쳐 주고 있거든.']},
  en:{script:['Hi! I’m BEESKIT 🧡\nThe first robot born at ORANZIE.','This is my room. The desk is my favorite spot.','Have you heard my theme song? Orange Ring!'],
-     song:'This is my theme song, Orange Ring! Let’s chat while it plays 🎵',count:'Only 33 of me will ever be made.\nEach one is finished by hand and goes to just 33 people.',goods:'My goods are in the mall! T-shirt, hoodie, mug, keyring, stickers and a poster.',xmas:'The first BEESKITs set off on December 25.\nI’ll leave a letter in this room that day 🎁',hi:'Nice to meet you! How was your day?',thx:'Hehe, my eyes just got brighter ✨\nThank you too!',
+     song:'This is my theme song, Orange Ring! Let’s chat while it plays 🎵',count:'Only 33 of me will ever be made.\nEach one is finished by hand and goes to just 33 people.',goods:'My goods are in the mall! Puffer jacket, hoodie, mug, keyring, stickers and a poster.',xmas:'The first BEESKITs set off on December 25.\nI’ll leave a letter in this room that day 🎁',hi:'Nice to meet you! How was your day?',thx:'Hehe, my eyes just got brighter ✨\nThank you too!',
      def:['Hmm… I’m still learning, so I don’t get everything yet.\nCould you ask with the buttons below?','I’ll remember that!\nMy friends at ORANZIE keep teaching me new things.']},
  ja:{script:['こんにちは!ぼくはビスキット 🧡\nORANZIEで生まれた最初のロボットだよ。','ここがぼくの部屋。机の上がいちばん好き。','テーマ曲、聴いてくれた?オレンジリング!'],
-     song:'ぼくのテーマ曲、オレンジリングだよ!聴きながらお話ししよう 🎵',count:'ぼくはたった33台だけ作られるんだ。\n一台ずつ手で仕上げて、33人だけに届くよ。',goods:'モールにぼくのグッズがあるよ!Tシャツ、パーカー、マグ、キーホルダー、ステッカー、ポスターまで。',xmas:'12月25日に最初のビスキットたちが出発するんだ。\nその日、この部屋に手紙もひとつ置いておくね 🎁',hi:'会えてうれしい!今日はどんな一日だった?',thx:'えへへ、目がもっと明るくなったよ ✨\nぼくもありがとう!',
+     song:'ぼくのテーマ曲、オレンジリングだよ!聴きながらお話ししよう 🎵',count:'ぼくはたった33台だけ作られるんだ。\n一台ずつ手で仕上げて、33人だけに届くよ。',goods:'モールにぼくのグッズがあるよ!ジャケット、パーカー、マグ、キーホルダー、ステッカー、ポスターまで。',xmas:'12月25日に最初のビスキットたちが出発するんだ。\nその日、この部屋に手紙もひとつ置いておくね 🎁',hi:'会えてうれしい!今日はどんな一日だった?',thx:'えへへ、目がもっと明るくなったよ ✨\nぼくもありがとう!',
      def:['うーん…まだ勉強中だから、全部はわからないんだ。\n下のボタンで聞いてくれる?','その話、覚えておくね!\nORANZIEの仲間がぼくに新しいことを教えてくれてるんだ。']}
 };
 var C=CH[LANG]||CH.ko;
@@ -343,7 +343,7 @@ var hist=store.get('chat',null);
 var REPLY=[
  [/노래|테마|오렌지링|음악|곡|song|music|theme|orange ?ring|歌|曲|音楽|テーマ|オレンジリング/i,[{t:'text',v:C.song},{t:'song'}]],
  [/몇|33|한정|대수|how many|limited|何台|限定/i,[{t:'text',v:C.count},{t:'s1'}]],
- [/굿즈|몰|티셔츠|후드|머그|키링|스티커|포스터|사고|살래|구매|구입|goods|merch|mall|shop|shirt|hoodie|mug|key ?ring|sticker|poster|buy|グッズ|モール|シャツ|パーカー|マグ|キーホルダー|ステッカー|ポスター|買/i,[{t:'text',v:C.goods},{t:'mall'}]],
+ [/굿즈|몰|티셔츠|패딩|후드|머그|키링|스티커|포스터|사고|살래|구매|구입|goods|merch|mall|shop|shirt|puffer|padding|jacket|hoodie|mug|key ?ring|sticker|poster|buy|グッズ|モール|シャツ|ジャケット|パーカー|マグ|キーホルダー|ステッカー|ポスター|買/i,[{t:'text',v:C.goods},{t:'mall'}]],
  [/크리스마스|12|25|성탄|선물|편지|christmas|xmas|gift|letter|クリスマス|プレゼント|手紙/i,[{t:'img',v:'p-xmas-s'},{t:'text',v:C.xmas}]],
  [/안녕|하이|hi|hello|hey|반가|こんにちは|こんばんは|おはよう|はじめまして|やあ/i,[{t:'text',v:C.hi}]],
  [/고마|사랑|좋아|최고|귀여|thank|love|cute|awesome|ありがと|好き|かわいい|最高/i,[{t:'text',v:C.thx}]]
@@ -431,7 +431,7 @@ $('#cheerBtn').addEventListener('click',function(e){
   // [아이템, 위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 반대편에서 출발해 서로 엇갈리며 자리 잡음
   var Lx=[
    ['poster',16,30,20,-8,'300px','-40px','24deg',.25],
-   ['tee',84,25,21,8,'-300px','80px','-30deg',.35],
+   ['tee',84,25,24,8,'-300px','80px','-30deg',.35],
    ['hood',15,74,21,-7,'300px','-120px','28deg',.45],
    ['mug',86,70,17,6,'-300px','-100px','-24deg',.55],
    ['key',30,92,10,12,'220px','-160px','40deg',.65],
@@ -439,7 +439,7 @@ $('#cheerBtn').addEventListener('click',function(e){
   ];
   var h='';
   Lx.forEach(function(x){
-    var inner='<img src="'+A+'gc-'+x[0]+'.webp?v=12" alt="" draggable="false">';
+    var inner='<img src="'+A+'gc-'+x[0]+'.webp?v='+(x[0]==='tee'?14:12)+'" alt="" draggable="false">';
     var k=Lx.indexOf(x);h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s;--fd:'+(3.8+k*.45).toFixed(2)+'s;--fdl:'+(-k*.9).toFixed(1)+'s;--fa:'+(k%2?-9:-7)+'px;--fz:'+(k%2?2:-2)+'deg">'+inner+'</div>';
   });
   h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp?v=7" alt="BEESKIT"><i class="eye"></i></div>';

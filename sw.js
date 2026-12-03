@@ -1,5 +1,5 @@
-const C='bk-v13';
-const CORE=['/','/app.css?v=11','/app.js?v=13','/i18n.js?v=10','/assets/c-main.webp?v=7','/assets/c-front.webp?v=7','/assets/fonts/pd-Regular.woff2','/assets/fonts/pd-Black.woff2'];
+const C='bk-v14';
+const CORE=['/','/app.css?v=11','/app.js?v=14','/i18n.js?v=10','/assets/c-main.webp?v=7','/assets/c-front.webp?v=7','/assets/fonts/pd-Regular.woff2','/assets/fonts/pd-Black.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 function put(r,res){if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}

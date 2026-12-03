@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol11 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol12 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -247,11 +247,12 @@ $('#story').addEventListener('click',function(e){
 });
 
 /* ---------- 가로 목록: 천천히 왼쪽으로 흐르고, 마우스로 끌어서 넘기기 ---------- */
-function autoRail(el,speed){
-  var pos=0,last=0,hold=0,hover=false,drag=null,moved=false,vis=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function autoRail(el,speed,bounce){
+  var dir=1,pos=0,last=0,hold=0,hover=false,drag=null,moved=false,vis=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fill(){
     $$('[data-clone]',el).forEach(function(c){c.remove()});
     if(!speed)return;  // speed 0: 자동 흐름·반복 없이 끌기만
+    if(bounce){pos=el.scrollLeft;return}  // bounce: 반복 없이 양 끝에서 방향을 바꿔 왕복
     var kids=[].slice.call(el.children);
     kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('data-clone','');c.setAttribute('aria-hidden','true');c.tabIndex=-1;el.appendChild(c)});
     pos=el.scrollLeft;
@@ -262,7 +263,8 @@ function autoRail(el,speed){
   function tick(t){
     var dt=Math.min(64,t-(last||t));last=t;
     var on=!still&&vis&&!hover&&!drag&&t>hold&&el.offsetParent&&document.visibilityState==='visible';
-    if(on){pos+=speed*dt/1000;el.scrollLeft=pos;if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;wrap()}
+    if(on&&bounce){var mx=el.scrollWidth-el.clientWidth;pos+=dir*speed*dt/1000;if(dir>0&&pos>=mx-1){pos=mx;dir=-1;pause(1200)}else if(dir<0&&pos<=0){pos=0;dir=1;pause(1200)}el.scrollLeft=pos;if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft}
+    else if(on){pos+=speed*dt/1000;el.scrollLeft=pos;if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;wrap()}
     else pos=el.scrollLeft;
     requestAnimationFrame(tick);
   }
@@ -283,7 +285,7 @@ function autoRail(el,speed){
 }
 renderStories();
 autoRail($('#stories'),0);
-autoRail($('#homeMall'),18);
+autoRail($('#homeMall'),18,1);
 
 /* ---------- audio ---------- */
 var au=$('#audio'),seek=$('#seek'),vt=$('#v-theme');

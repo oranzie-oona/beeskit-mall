@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol10 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol11 */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -83,18 +83,18 @@ var PT={
  sticker:{ko:['스티커팩','8종 · 방수 비닐','노트북과 다이어리를 위한 비스킷 스티커 8종.',['8종 1세트']],
           en:['Sticker Pack','8 designs · Waterproof vinyl','Eight BEESKIT stickers for your laptop and planner.',['Set of 8']],
           ja:['ステッカーパック','8種 · 防水ビニール','ノートPCや手帳に貼れるビスキットステッカー8種。',['8種1セット']]},
- poster:{ko:['오렌지링 포스터','A2 · 무광 아트지','오렌지링 아치 아래의 비스킷. 방 한쪽을 밝혀 주는 포스터.',['A2']],
-         en:['Orange Ring Poster','A2 · Matte art paper','BEESKIT under the Orange Ring arch. A poster to light up your room.',['A2']],
-         ja:['オレンジリング ポスター','A2 · マットアート紙','オレンジリングのアーチの下のビスキット。お部屋を明るくするポスター。',['A2']]}
+ poster:{ko:['비스킷을 찾아라','A2 · 숨은그림찾기 포스터','북적이는 마을 어딘가에 숨은 비스킷을 찾아라!',['A2']],
+         en:['Find BEESKIT','A2 · Hidden-object poster','Find BEESKIT hidden somewhere in a bustling town!',['A2']],
+         ja:['ビスキットをさがせ','A2 · かくれんぼポスター','にぎやかな町のどこかに隠れたビスキットをさがそう!',['A2']]}
 };
 var P=[
  {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp?v=7',apply:1},
- {id:'tee',c:2,tag:'NEW',svg:MK.tee('c')},
- {id:'hood',c:2,svg:MK.hood()},
- {id:'mug',c:3,svg:MK.mug()},
- {id:'key',c:4,svg:MK.key()},
- {id:'sticker',c:4,svg:MK.sticker()},
- {id:'poster',c:4,img:A+'p-arch-s.webp',cover:1}
+ {id:'tee',c:2,tag:'NEW',img:A+'g-tee.webp?v=11'},
+ {id:'hood',c:2,img:A+'g-hood.webp?v=11'},
+ {id:'mug',c:3,img:A+'g-mug.webp?v=11'},
+ {id:'key',c:4,img:A+'g-key.webp?v=11'},
+ {id:'sticker',c:4,img:A+'g-sticker.webp?v=11'},
+ {id:'poster',c:4,img:A+'g-poster.webp?v=11'}
 ];
 P.forEach(function(p){var t=PT[p.id][LANG]||PT[p.id].ko;p.name=t[0];p.sub=t[1];p.desc=t[2];p.opts=t[3]});
 var CATS=L('cats');
@@ -437,7 +437,7 @@ $('#cheerBtn').addEventListener('click',function(e){
   ];
   var h='';
   Lx.forEach(function(x){
-    var inner=x[0]==='poster'?'<img src="'+A+'p-arch-s.webp" alt="">':MK[x[0]]('c');
+    var inner='<img src="'+A+'gc-'+x[0]+'.webp?v=12" alt="" draggable="false">';
     var k=Lx.indexOf(x);h+='<div class="it'+(x[0]==='poster'?' poster':'')+'" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s;--fd:'+(3.8+k*.45).toFixed(2)+'s;--fdl:'+(-k*.9).toFixed(1)+'s;--fa:'+(k%2?-9:-7)+'px;--fz:'+(k%2?2:-2)+'deg">'+inner+'</div>';
   });
   h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp?v=7" alt="BEESKIT"><i class="eye"></i></div>';

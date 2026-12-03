@@ -318,8 +318,8 @@ svg{fill:currentColor}
 .hero-stage{position:absolute;left:0;right:0;top:calc(52px + env(safe-area-inset-top,0px));bottom:200px}
 .it{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));animation:itfly 1.3s var(--ease) var(--d) both;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
 .it svg{display:block;width:100%;height:auto}
-.it.poster{aspect-ratio:3/4;border-radius:5px;overflow:hidden;border:3px solid #f4e9da;background:#f4e9da}
-.it.poster img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.it img{display:block;width:100%;height:auto}
+.it.poster img{border-radius:2px}
 @keyframes itfly{from{opacity:0;transform:translate(calc(-50% + var(--fx)),calc(-50% + var(--fy))) rotate(var(--fr)) scale(.55)}60%{opacity:1}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}}
 .it.main{z-index:2;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
 .it.main img{width:100%;height:auto}

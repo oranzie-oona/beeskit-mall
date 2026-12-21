@@ -432,7 +432,7 @@ $('#cheerBtn').addEventListener('click',function(e){
 (function(){
   var st=$('#heroStage');if(!st)return;
   // [아이템, 위치 x%, y%, 너비%, 최종 각도, 출발 x, 출발 y, 출발 각도, 지연] — 반대편에서 출발해 서로 엇갈리며 자리 잡음
-  // 맨 끝 값 = 깊이(1 가까움 ~ 0 멂). 가까울수록 크고 선명, 멀수록 작고 살짝 흐리고 어둡게 → 공간감
+  // 맨 끝 값 = 깊이(1 가까움 ~ 0 멂). 가까울수록 크고, 멀수록 작고 살짝 어둡게 → 공간감 (Vol15: 흐림은 빼고 모두 선명하게)
   var Lx=[
    ['hood',84,25,21,8,'-300px','80px','-30deg',.35,1],
    ['hat',15,74,18,-7,'300px','-120px','28deg',.45,.84],
@@ -444,7 +444,7 @@ $('#cheerBtn').addEventListener('click',function(e){
   var h='';
   Lx.forEach(function(x,k){
     var dp=x[9],inner='<img src="'+A+'gc-'+x[0]+'.webp?v=15" alt="" draggable="false">';
-    var fl='drop-shadow(0 '+(5+9*dp).toFixed(1)+'px '+(7+10*dp).toFixed(1)+'px rgba(0,0,0,'+(.34+.2*dp).toFixed(2)+')) blur('+((1-dp)*.9).toFixed(2)+'px) brightness('+(.74+.26*dp).toFixed(2)+')';
+    var fl='drop-shadow(0 '+(5+9*dp).toFixed(1)+'px '+(7+10*dp).toFixed(1)+'px rgba(0,0,0,'+(.34+.2*dp).toFixed(2)+')) brightness('+(.74+.26*dp).toFixed(2)+')';
     h+='<div class="it" style="left:'+x[1]+'%;top:'+x[2]+'%;width:'+x[3]+'%;z-index:'+(1+Math.round(dp*2))+';filter:'+fl+';--r:'+x[4]+'deg;--fx:'+x[5]+';--fy:'+x[6]+';--fr:'+x[7]+';--d:'+x[8]+'s;--fd:'+(6.2-2.4*dp).toFixed(2)+'s;--fdl:'+(-k*.9).toFixed(1)+'s;--fa:-'+(3.5+7.5*dp).toFixed(1)+'px;--fz:'+(k%2?2:-2)+'deg">'+inner+'</div>';
   });
   h+='<div class="it main" style="left:50%;top:54%;width:28%;--r:0deg;--fx:-240px;--fy:40px;--fr:-14deg;--d:.1s"><i class="halo"></i><img src="'+A+'c-main.webp?v=7" alt="BEESKIT"><i class="eye"></i></div>';

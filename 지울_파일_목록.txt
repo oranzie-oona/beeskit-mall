@@ -1,0 +1,8 @@
+BEESKIT 메신저몰 Vol15 — 쓰는 곳이 없어진 크리스마스 그림·영상 (지우지 않아도 사이트는 정상입니다)
+GitHub에서 지우시면 저장소가 가벼워집니다.
+
+assets/p-xmas.webp
+assets/p-xmas-s.webp
+assets/st-xmas.webp
+assets/vp-xmas.webp
+assets/v-xmas.mp4

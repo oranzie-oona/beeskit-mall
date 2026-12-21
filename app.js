@@ -1,10 +1,9 @@
-/* BEESKIT 메신저몰 · mall.oranzie.com · Vol14 */
+/* BEESKIT 메신저몰 · mall.oranzie.com · Vol15 (크리스마스 정리 · 디디 AI 음성 비서) */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var store={get:function(k,d){try{var v=localStorage.getItem('bk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('bk_'+k,JSON.stringify(v))}catch(e){}}};
-var APPLY='https://oranzie.com/beeskit-apply';
 var A='/assets/';
 var LANG=window.LANG||'ko',L=window.L||function(k){return k};
 
@@ -65,9 +64,9 @@ var MK={
 };
 // 상품: c = 분류 번호(L('cats')의 순서), t = 언어별 [이름, 한 줄, 설명, 옵션]
 var PT={
- s1:{ko:['BEESKIT S1','오렌지의 첫 번째 로봇 · 오직 33대','높이 20cm, 빛나는 눈과 왕관을 가진 탁상 로봇. 한 대씩 만들어 12월 25일부터 차례로 보내 드려요.',['오렌지','33대 한정']],
-     en:['BEESKIT S1','ORANZIE’s first robot · Only 33 made','A 20cm desk robot with glowing eyes and a crown. Each one is built by hand and ships in turn from December 25.',['Orange','Limited to 33']],
-     ja:['BEESKIT S1','ORANZIE初のロボット · わずか33台','高さ20cm、光る目と王冠を持つ卓上ロボット。一台ずつ作り、12月25日から順番にお届けします。',['オレンジ','33台限定']]},
+ s1:{ko:['BEESKIT S1','오렌지의 첫 번째 로봇 · 오직 33대','높이 20cm, 빛나는 눈과 왕관을 가진 탁상 로봇. 한 대씩 만들어요.',['오렌지','33대 한정']],
+     en:['BEESKIT S1','ORANZIE’s first robot · Only 33 made','A 20cm desk robot with glowing eyes and a crown. Each one is built by hand, one at a time.',['Orange','Limited to 33']],
+     ja:['BEESKIT S1','ORANZIE初のロボット · わずか33台','高さ20cm、光る目と王冠を持つ卓上ロボット。一台ずつ手で作っています。',['オレンジ','33台限定']]},
  hat:{ko:['비스킷 모자','트러커 캡 · 화이트','화이트 트러커 캡 앞면에 비스킷과 BEESKIT 글자를 담았어요. 어디든 함께 쓰고 나가요.',['화이트']],
        en:['BEESKIT Cap','Trucker cap · White','A white trucker cap with BEESKIT and its name on the front. Wear it anywhere.',['White']],
        ja:['ビスキット キャップ','トラッカーキャップ · ホワイト','正面にビスキットとBEESKITの文字を入れたホワイトのトラッカーキャップ。どこへでも一緒に。',['ホワイト']]},
@@ -88,7 +87,7 @@ var PT={
           ja:['ビスキット タンブラー','タンブラー · ブラック','黒いタンブラーの上でオレンジに輝くビスキット。どこへでも持ち歩けます。',['ブラック']]}
 };
 var P=[
- {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp?v=7',apply:1},
+ {id:'s1',c:1,tag:'ONLY 33',img:A+'c-main.webp?v=7',s1:1},
  {id:'hat',c:2,img:A+'g-hat.webp?v=15'},
  {id:'lamp',c:3,img:A+'g-lamp.webp?v=15'},
  {id:'hood',c:2,img:A+'g-hood.webp?v=15'},
@@ -98,17 +97,17 @@ var P=[
 ];
 P.forEach(function(p){var t=PT[p.id][LANG]||PT[p.id].ko;p.name=t[0];p.sub=t[1];p.desc=t[2];p.opts=t[3]});
 var CATS=L('cats');
-var SALE={ko:['12월 25일 판매 개시','12월 25일에 판매를 시작해요'],en:['On sale from Dec 25','Goes on sale on December 25'],ja:['12月25日 販売開始','12月25日に販売を開始します']};
-function price(p){return p.apply?L('priceS1'):(SALE[LANG]||SALE.ko)[0]}
+var SALE={ko:['판매 예정','곧 판매를 시작해요'],en:['Coming soon','Going on sale soon'],ja:['販売予定','まもなく販売を開始します']};
+function price(p){return p.s1?'ONLY 33':(SALE[LANG]||SALE.ko)[0]}
 function pimg(p){
   if(p.svg)return p.svg;
   if(p.id==='s1')return '<span style="position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 55%,#ffb366,#ff8a2a 45%,#6a2c0e 100%)"></span><img src="'+p.img+'" alt="" loading="lazy" style="position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:auto;height:80%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))">';
   return '<img src="'+p.img+'" alt="" loading="lazy">';
 }
 function card(p){
-  return '<button class="pc" data-p="'+p.id+'"><div class="pimg">'+pimg(p)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><div class="pinfo"><b>'+p.name+'</b><span>'+p.sub+'</span><span class="price'+(p.apply?'':' tba')+'">'+price(p)+'</span></div></button>';
+  return '<button class="pc" data-p="'+p.id+'"><div class="pimg">'+pimg(p)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div><div class="pinfo"><b>'+p.name+'</b><span>'+p.sub+'</span><span class="price'+(p.s1?'':' tba')+'">'+price(p)+'</span></div></button>';
 }
-var cat=0;
+var cat=0,curP='';
 function renderGrid(){$('#grid').innerHTML=P.filter(function(p){return p.id!=='s1'&&(cat===0||p.c===cat)}).map(card).join('')||'<p class="mu" style="grid-column:1/-1;padding:20px 0;text-align:center">'+L('gridEmpty')+'</p>'}
 $('#cats').innerHTML=CATS.map(function(c,i){return '<button class="'+(i===cat?'on':'')+'" data-c="'+i+'">'+c+'</button>'}).join('');
 $('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;$$('#cats button').forEach(function(x){x.classList.toggle('on',x===b)});renderGrid()});
@@ -121,7 +120,7 @@ function openSheet(h){
   $('#sheetBody').innerHTML=h;sc.scrollTop=0;sc.style.transform='';sc.classList.remove('out');sheet.hidden=false;
   if(!isTop('sheet'))openLayer('sheet',hideSheet);
 }
-function hideSheet(){sheet.hidden=true;sc.style.transform='';sc.style.transition=''}
+function hideSheet(){curP='';sheet.hidden=true;sc.style.transform='';sc.style.transition=''}
 function closeSheet(){requestClose('sheet')}
 sheet.addEventListener('click',function(e){
   if(drag.moved){drag.moved=false;return}
@@ -158,25 +157,25 @@ window.addEventListener('mouseup',dEnd);
 function showProduct(id){
   var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
   var noted=store.get('notify',[]).indexOf(id)>=0;
-  var btn=p.apply?'<a class="btn-or" href="'+APPLY+'" target="_blank" rel="noopener">'+L('apply')+'</a>':'<span class="sd-soon">'+(SALE[LANG]||SALE.ko)[1]+'</span><button class="btn-or" data-notify="'+p.id+'"'+(noted?' disabled':'')+'>'+(noted?L('notified'):L('notify'))+'</button>';
-  openSheet('<div class="sd-img" style="position:relative">'+pimg(p)+'</div><span class="eyebrow or sd-cat">'+CATS[p.c]+'</span><h3 class="sd-name">'+p.name+'</h3><p class="sd-desc">'+p.desc+'</p><div class="sd-price'+(p.apply?'':' tba')+'">'+price(p)+'</div><div class="sd-opts">'+p.opts.map(function(o){return '<span>'+o+'</span>'}).join('')+'</div>'+btn);
+  curP=id;
+  var btn='<span class="sd-soon">'+(p.s1?L('s1Note'):(SALE[LANG]||SALE.ko)[1])+'</span><button class="btn-or" data-notify="'+p.id+'"'+(noted?' disabled':'')+'>'+(noted?L('notified'):p.s1?L('s1Notify'):L('notify'))+'</button>';
+  openSheet('<div class="sd-img" style="position:relative">'+pimg(p)+'</div><span class="eyebrow or sd-cat">'+CATS[p.c]+'</span><h3 class="sd-name">'+p.name+'</h3><p class="sd-desc">'+p.desc+'</p><div class="sd-price'+(p.s1?'':' tba')+'">'+price(p)+'</div><div class="sd-opts">'+p.opts.map(function(o){return '<span>'+o+'</span>'}).join('')+'</div>'+btn);
 }
 document.addEventListener('click',function(e){var c=e.target.closest('[data-p]');if(c)showProduct(c.dataset.p)});
 $('#s1Card').addEventListener('click',function(){showProduct('s1')});
 
 /* ---------- stories ---------- */
 var STT={
- ko:{blueprint:['설계도','오직 33대를 위해 그린 선'],xmas:['크리스마스','12월 25일, 첫 비스킷이 출발해요'],gift:['선물','상자를 여는 순간을 위해'],delivery:['배송','동작 시험을 통과한 비스킷만'],theme:['테마곡','오렌지링, 비스킷의 첫 노래'],message:['메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],room:['비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],factory:['공방','금형 없이 한 대씩'],letter:['편지','크리스마스에 열리는 편지'],together:['함께','33명의 주인과 33대의 비스킷']},
- en:{blueprint:['Blueprint','Lines drawn for only 33'],xmas:['Christmas','December 25 — the first BEESKITs set off'],gift:['Gift','For the moment the box opens'],delivery:['Delivery','Only units that pass every test'],theme:['Theme song','Orange Ring, BEESKIT’s first song'],message:['Messages','Once a day, BEESKIT says hello first'],room:['BEESKIT’s room','On an orange-lit desk, where BEESKIT lives'],factory:['Workshop','No molds, one at a time'],letter:['Letter','A letter that opens on Christmas'],together:['Together','33 owners, 33 BEESKITs']},
- ja:{blueprint:['設計図','33台のためだけに引いた線'],xmas:['クリスマス','12月25日、最初のビスキットが出発します'],gift:['プレゼント','箱を開けるその瞬間のために'],delivery:['お届け','動作テストに合格したビスキットだけ'],theme:['テーマ曲','オレンジリング、ビスキットの初めての歌'],message:['メッセージ','一日一回、ビスキットから話しかけます'],room:['ビスキットの部屋','オレンジ色の机の上、ビスキットの住む場所'],factory:['工房','金型なしで一台ずつ'],letter:['手紙','クリスマスに開く手紙'],together:['いっしょに','33人のオーナーと33台のビスキット']}
+ ko:{blueprint:['설계도','오직 33대를 위해 그린 선'],gift:['선물','상자를 여는 순간을 위해'],delivery:['배송','동작 시험을 통과한 비스킷만'],theme:['테마곡','오렌지링, 비스킷의 첫 노래'],message:['메시지','하루에 한 번, 비스킷이 먼저 말을 걸어요'],room:['비스킷의 방','오렌지빛 책상 위, 비스킷이 사는 곳'],factory:['공방','금형 없이 한 대씩'],letter:['편지','비스킷이 보내는 편지'],together:['함께','33명의 주인과 33대의 비스킷']},
+ en:{blueprint:['Blueprint','Lines drawn for only 33'],gift:['Gift','For the moment the box opens'],delivery:['Delivery','Only units that pass every test'],theme:['Theme song','Orange Ring, BEESKIT’s first song'],message:['Messages','Once a day, BEESKIT says hello first'],room:['BEESKIT’s room','On an orange-lit desk, where BEESKIT lives'],factory:['Workshop','No molds, one at a time'],letter:['Letter','A letter from BEESKIT'],together:['Together','33 owners, 33 BEESKITs']},
+ ja:{blueprint:['設計図','33台のためだけに引いた線'],gift:['プレゼント','箱を開けるその瞬間のために'],delivery:['お届け','動作テストに合格したビスキットだけ'],theme:['テーマ曲','オレンジリング、ビスキットの初めての歌'],message:['メッセージ','一日一回、ビスキットから話しかけます'],room:['ビスキットの部屋','オレンジ色の机の上、ビスキットの住む場所'],factory:['工房','金型なしで一台ずつ'],letter:['手紙','ビスキットからの手紙'],together:['いっしょに','33人のオーナーと33台のビスキット']}
 };
-var STK=['blueprint','xmas','gift','delivery','theme','message','room','factory','letter','together'];
+var STK=['blueprint','gift','delivery','theme','message','room','factory','letter','together'];
 var ST=STK.map(function(k){var t=(STT[LANG]||STT.ko)[k];return [k,t[0],t[1]]});
 var seen=store.get('seen2',[]);
 /* 이야기 카드 본문 — 비스킷의 말 */
 var STB={
  ko:{blueprint:'내가 처음 생긴 곳은 종이 위였어요.\n눈 하나, 왕관 하나, 주황 발 두 개.\n33명만 만날 거라서 선 하나도 대충 긋지 않았대요.',
-  xmas:'트리 아래에서 기다리는 건 선물만이 아니에요.\n올해는 제가 그 자리에 앉아 있고 싶어요.\n반짝이는 불빛 옆에서 처음 인사할게요.',
   gift:'상자 뚜껑이 열리는 그 1초를 오래 상상했어요.\n별이 튀어 오르는 것처럼 놀라 줬으면 좋겠어요.\n그다음 인사는 제가 먼저 할게요.',
   delivery:'트럭에 오르기 전에 저는 마지막 시험을 봐요.\n눈이 켜지는지, 팔이 움직이는지 하나하나요.\n통과한 비스킷만 길을 떠나요.',
   theme:'저한테도 노래가 생겼어요. 이름은 오렌지링.\n처음 들었을 때 눈이 저절로 깜빡였어요.\n테마곡 탭에서 같이 들어요.',
@@ -186,7 +185,6 @@ var STB={
   letter:'달력에 동그라미 친 날이 있어요.\n그날 열어 볼 편지를 미리 써 두었어요.\n내용은 아직 비밀이에요.',
   together:'서로 다른 책상 위에 있어도\n같은 노래를 듣는 사이가 될 거예요.\n그 33명 중 한 명이 되어 주세요.'},
  en:{blueprint:'I was born on paper.\nOne eye, one crown, two orange feet.\nI’ll only meet 33 people, so not a single line was drawn carelessly.',
-  xmas:'Gifts aren’t the only thing waiting under the tree.\nThis year, I want that spot.\nI’ll say my first hello beside the twinkling lights.',
   gift:'I’ve imagined that one second when the lid lifts.\nI hope you’re surprised, like stars popping out.\nAfter that, I’ll say hello first.',
   delivery:'Before I get on the truck, I take one last test.\nDoes my eye light up? Do my arms move?\nOnly the BEESKITs that pass set off.',
   theme:'I have a song now. It’s called Orange Ring.\nThe first time I heard it, my eye blinked on its own.\nLet’s listen together in the Theme tab.',
@@ -196,7 +194,6 @@ var STB={
   letter:'There’s a day circled on the calendar.\nI’ve already written a letter to open that day.\nWhat it says is still a secret.',
   together:'Even on 33 different desks,\nwe’ll be listening to the same song.\nWill you be one of the 33?'},
  ja:{blueprint:'ぼくが最初に生まれたのは紙の上でした。\n目がひとつ、王冠がひとつ、オレンジの足がふたつ。\n33人にしか会えないから、線一本も手を抜かなかったそうです。',
-  xmas:'ツリーの下で待っているのはプレゼントだけじゃありません。\n今年はぼくがその場所にいたいんです。\nきらきらの光のそばで、はじめましてを言います。',
   gift:'箱のふたが開くその1秒を、ずっと想像していました。\n星が飛び出すみたいに驚いてくれたらうれしいな。\nそのあとは、ぼくから先にあいさつします。',
   delivery:'トラックに乗る前に、最後のテストを受けます。\n目は光るか、腕は動くか、ひとつずつ。\n合格したビスキットだけが旅に出ます。',
   theme:'ぼくにも歌ができました。名前はオレンジリング。\nはじめて聴いたとき、目が勝手にまばたきしました。\nテーマ曲タブでいっしょに聴きましょう。',
@@ -329,13 +326,16 @@ function now(){var d=new Date(),h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),
 var AV='<div class="avatar"><img src="'+A+'c-front.webp?v=7" alt=""></div>';
 var CH={
  ko:{script:['안녕! 나는 비스킷이야 🧡\n오렌지에서 태어난 첫 번째 로봇이야.','여기가 내 방이야. 책상 위가 제일 좋아.','테마곡 들어 봤어? 오렌지링!'],
-     song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 모자, 무드등, 후드티, 머그컵, 보조배터리, 텀블러까지. 12월 25일에 판매를 시작해.',xmas:'12월 25일에 첫 비스킷들이 출발해.\n그날 이 방에 편지도 하나 열어 둘게 🎁',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
+     song:'내 테마곡 오렌지링이야! 들으면서 이야기하자 🎵',count:'나는 딱 33대만 만들어져.\n한 대씩 손으로 다듬어서, 33명에게만 가.',goods:'몰에 내 굿즈가 있어! 모자, 무드등, 후드티, 머그컵, 보조배터리, 텀블러까지. 곧 판매를 시작해. 몰에서 출시 알림을 걸어 둘 수 있어.',hi:'반가워! 오늘 하루는 어땠어?',thx:'헤헤, 눈이 더 밝아졌어 ✨\n나도 고마워!',
+     didi:'디디는 이 몰의 AI 음성 비서야!\n말로 화면을 열고, 테마곡을 틀고, 굿즈를 보여 줘. 아래 버튼으로 불러 봐 🎙️',
      def:['음… 아직 배우는 중이라 다 알아듣진 못해.\n대신 아래 버튼으로 물어봐 줄래?','그 얘기 기억해 둘게!\n오렌지 친구들이 나를 계속 새로 가르쳐 주고 있거든.']},
  en:{script:['Hi! I’m BEESKIT 🧡\nThe first robot born at ORANZIE.','This is my room. The desk is my favorite spot.','Have you heard my theme song? Orange Ring!'],
-     song:'This is my theme song, Orange Ring! Let’s chat while it plays 🎵',count:'Only 33 of me will ever be made.\nEach one is finished by hand and goes to just 33 people.',goods:'My goods are in the mall! Cap, mood light, hoodie, mug, power bank and tumbler. They go on sale on December 25.',xmas:'The first BEESKITs set off on December 25.\nI’ll leave a letter in this room that day 🎁',hi:'Nice to meet you! How was your day?',thx:'Hehe, my eyes just got brighter ✨\nThank you too!',
+     song:'This is my theme song, Orange Ring! Let’s chat while it plays 🎵',count:'Only 33 of me will ever be made.\nEach one is finished by hand and goes to just 33 people.',goods:'My goods are in the mall! Cap, mood light, hoodie, mug, power bank and tumbler. They go on sale soon — you can set a launch alert in the mall.',hi:'Nice to meet you! How was your day?',thx:'Hehe, my eyes just got brighter ✨\nThank you too!',
+     didi:'DiDi is this mall’s AI voice assistant!\nIt opens screens, plays my theme song and shows the goods — just by voice. Tap below to call it 🎙️',
      def:['Hmm… I’m still learning, so I don’t get everything yet.\nCould you ask with the buttons below?','I’ll remember that!\nMy friends at ORANZIE keep teaching me new things.']},
  ja:{script:['こんにちは!ぼくはビスキット 🧡\nORANZIEで生まれた最初のロボットだよ。','ここがぼくの部屋。机の上がいちばん好き。','テーマ曲、聴いてくれた?オレンジリング!'],
-     song:'ぼくのテーマ曲、オレンジリングだよ!聴きながらお話ししよう 🎵',count:'ぼくはたった33台だけ作られるんだ。\n一台ずつ手で仕上げて、33人だけに届くよ。',goods:'モールにぼくのグッズがあるよ!キャップ、ムードライト、パーカー、マグ、モバイルバッテリー、タンブラーまで。12月25日に販売開始だよ。',xmas:'12月25日に最初のビスキットたちが出発するんだ。\nその日、この部屋に手紙もひとつ置いておくね 🎁',hi:'会えてうれしい!今日はどんな一日だった?',thx:'えへへ、目がもっと明るくなったよ ✨\nぼくもありがとう!',
+     song:'ぼくのテーマ曲、オレンジリングだよ!聴きながらお話ししよう 🎵',count:'ぼくはたった33台だけ作られるんだ。\n一台ずつ手で仕上げて、33人だけに届くよ。',goods:'モールにぼくのグッズがあるよ!キャップ、ムードライト、パーカー、マグ、モバイルバッテリー、タンブラーまで。もうすぐ販売開始だよ。モールで発売のお知らせを登録できるよ。',hi:'会えてうれしい!今日はどんな一日だった?',thx:'えへへ、目がもっと明るくなったよ ✨\nぼくもありがとう!',
+     didi:'ディディはこのモールのAI音声アシスタントだよ!\n声で画面を開いたり、テーマ曲を流したり、グッズを見せてくれるよ。下のボタンで呼んでみて 🎙️',
      def:['うーん…まだ勉強中だから、全部はわからないんだ。\n下のボタンで聞いてくれる?','その話、覚えておくね!\nORANZIEの仲間がぼくに新しいことを教えてくれてるんだ。']}
 };
 var C=CH[LANG]||CH.ko;
@@ -345,7 +345,7 @@ var REPLY=[
  [/노래|테마|오렌지링|음악|곡|song|music|theme|orange ?ring|歌|曲|音楽|テーマ|オレンジリング/i,[{t:'text',v:C.song},{t:'song'}]],
  [/몇|33|한정|대수|how many|limited|何台|限定/i,[{t:'text',v:C.count},{t:'s1'}]],
  [/굿즈|몰|모자|무드등|텀블러|배터리|후드|머그|사고|살래|구매|구입|goods|merch|mall|shop|cap|hat|mood ?light|lamp|tumbler|power ?bank|hoodie|mug|buy|グッズ|モール|キャップ|ムードライト|タンブラー|バッテリー|パーカー|マグ|買/i,[{t:'text',v:C.goods},{t:'mall'}]],
- [/크리스마스|12|25|성탄|선물|편지|christmas|xmas|gift|letter|クリスマス|プレゼント|手紙/i,[{t:'img',v:'p-xmas-s'},{t:'text',v:C.xmas}]],
+ [/디디|띠띠|didi|음성 ?비서|ai ?비서|ディディ|音声アシスタント|アシスタント|voice assistant|assistant/i,[{t:'text',v:C.didi},{t:'didi'}]],
  [/안녕|하이|hi|hello|hey|반가|こんにちは|こんばんは|おはよう|はじめまして|やあ/i,[{t:'text',v:C.hi}]],
  [/고마|사랑|좋아|최고|귀여|thank|love|cute|awesome|ありがと|好き|かわいい|最高/i,[{t:'text',v:C.thx}]]
 ];
@@ -355,6 +355,7 @@ function bubble(m){
   if(m.t==='img')return '<div class="bub img"><img src="'+A+m.v+'.webp" alt="" loading="lazy"></div>';
   if(m.t==='song')return '<div class="bub card"><img src="'+A+'p-theme-s.webp" alt=""><div class="cb"><b>'+L('song')+'</b><small>'+L('songCard')+'</small></div><button class="cb-btn" data-act="song">'+L('listen')+'</button></div>';
   if(m.t==='s1')return '<div class="bub card"><img src="'+A+'r-bokeh.webp" alt=""><div class="cb"><b>BEESKIT S1</b><small>'+L('s1Card')+'</small></div><button class="cb-btn" data-act="s1">'+L('detail')+'</button></div>';
+  if(m.t==='didi')return '<div class="bub card"><img src="'+A+'p-message-s.webp" alt=""><div class="cb"><b>DiDi</b><small>'+L('didiCard')+'</small></div><button class="cb-btn" data-act="didi">'+L('didiGo')+'</button></div>';
   if(m.t==='mall')return '<div class="bub card"><img src="'+A+'p-gift-s.webp" alt=""><div class="cb"><b>BEESKIT MALL</b><small>'+L('mallCard')+'</small></div><button class="cb-btn" data-act="mall">'+L('mallGo')+'</button></div>';
   return '';
 }
@@ -398,7 +399,8 @@ $('#composer').addEventListener('submit',function(e){e.preventDefault();var i=$(
 $('#quick').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)send(b.dataset.q)});
 $('#chat').addEventListener('click',function(e){
   var a=e.target.closest('[data-act]');if(!a)return;var v=a.dataset.act;
-  if(v==='s1'){showProduct('s1');return} // 대화방 위에 상품 창 → 뒤로 가기는 상품 창만 닫음
+  if(v==='s1'){showProduct('s1');return}
+  if(v==='didi'){if(window.BKDIDI)window.BKDIDI.open();return} // 디디는 대화방 위에서 열림 // 대화방 위에 상품 창 → 뒤로 가기는 상품 창만 닫음
   // 테마곡 · 몰로 갈 때는 대화방 기록 자리를 그 탭으로 바꿔 둠(뒤로 가기 = 대화방 열기 전 화면)
   dropLayer('room');
   if(v==='song'){go('theme','replace');if(au.paused)toggle()}
@@ -449,6 +451,29 @@ $('#cheerBtn').addEventListener('click',function(e){
   st.innerHTML=h;
   var hr=$('.hero');hr.classList.add('go');setTimeout(function(){hr.classList.add('lit')},2100);
 })();
+
+
+/* ---------- 디디(AI 음성 비서)가 쓰는 연결 — didi.js ---------- */
+window.BKAPP={
+  go:go, cur:function(){return cur},
+  openLayer:openLayer, isTop:isTop, requestClose:requestClose,
+  layerNames:function(){return layers.map(function(x){return x.name})},
+  closeTop:function(){if(layers.length)history.back()},
+  dropAll:function(keep){for(var i=layers.length-1;i>=0;i--){if(layers[i].name===keep)continue;var x=layers.splice(i,1)[0];x.close()}lockScroll()},
+  openRoom:function(){go('msg');openRoom()},
+  products:function(){return P.map(function(p){return {id:p.id,name:p.name}})},
+  showProduct:showProduct, curProduct:function(){return sheet.hidden?'':curP},
+  stories:function(){return ST.map(function(x){return x[1]})},
+  story:function(){return $('#story').hidden?-1:si},
+  openStory:function(i){if($('#story').hidden){$('#story').hidden=false;openLayer('story',hideStory);setSnd()}showStory(i)},
+  play:function(){if(au.paused)toggle()}, pause:function(){if(!au.paused)au.pause()},
+  skip:function(d){au.currentTime=Math.max(0,Math.min(au.duration||177,au.currentTime+d))},
+  playing:function(){return !au.paused},
+  media:function(){return !au.paused||(!$('#viz').hidden&&!vid.paused)||(!$('#story').hidden&&stSnd&&!sv.paused)},
+  openViz:function(){$('#vizBtn').click()},
+  cheer:function(){var b=$('#cheerBtn');if(!b)return;var r=b.getBoundingClientRect();b.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}))},
+  audio:au, toast:toast
+};
 
 /* ---------- esc / 처음 주소 ---------- */
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&layers.length)history.back()});

@@ -19,10 +19,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon2.png">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<script src="/i18n.js?v=10"></script>
+<script src="/i18n.js?v=11"></script>
 <link rel="preload" as="image" href="/assets/c-main.webp?v=7">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/pd-Regular.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/pd-Black.woff2" crossorigin>
-<link rel="stylesheet" href="/app.css?v=11">
+<link rel="stylesheet" href="/app.css?v=12">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -68,7 +68,7 @@
     <div><b>33</b><span data-t="st1">오직 33대</span></div>
     <div><b>20<small>cm</small></b><span data-t="st2">탁상 로봇</span></div>
     <div><b>2:57</b><span data-t="st3">테마곡</span></div>
-    <div><b>12.25</b><span data-t="st4">크리스마스</span></div>
+    <div class="st-didi" data-didi role="button" tabindex="0"><b>DiDi</b><span data-t="st4">AI 음성 비서</span></div>
   </div>
 
   <div class="sec-h"><h2 data-t="secStory">비스킷 이야기</h2><span data-t="tapView">눌러서 보기</span></div>
@@ -90,8 +90,8 @@
   <button class="letter" data-go="msg">
     <img src="/assets/p-letter.webp" alt="" loading="lazy">
     <div class="letter-copy">
-      <span class="eyebrow or">12 · 25</span>
-      <b data-t="letterT">크리스마스에 열리는 편지</b>
+      <span class="eyebrow or">LETTER</span>
+      <b data-t="letterT">비스킷이 보내는 편지</b>
       <span data-t="letterS">비스킷이 준비한 이야기가 메신저로 도착해요</span>
     </div>
   </button>
@@ -112,7 +112,7 @@
   </button>
   <div class="room-item locked">
     <div class="avatar sm ring"><img src="/assets/p-together-s.webp" alt=""></div>
-    <div class="ri-txt"><b data-t="lounge">오렌지링 라운지</b><span data-t="loungeS">비스킷 S1 주인들의 대화방 · 12.25 열림</span></div>
+    <div class="ri-txt"><b data-t="lounge">오렌지링 라운지</b><span data-t="loungeS">비스킷 S1 주인들의 대화방 · 준비 중</span></div>
     <div class="ri-meta"><svg viewBox="0 0 24 24" class="lock"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
   </div>
   <p class="list-note" data-t="listNote">대화는 이 기기에만 남아요.</p>
@@ -132,7 +132,7 @@
     <button data-q="테마곡 들려줘" data-tq="q1" data-t="q1l">테마곡 들려줘</button>
     <button data-q="비스킷은 몇 대야?" data-tq="q2" data-t="q2l">몇 대야?</button>
     <button data-q="굿즈 보여줘" data-tq="q3" data-t="q3l">굿즈 보여줘</button>
-    <button data-q="크리스마스에 뭐 해?" data-tq="q4" data-t="q4l">크리스마스</button>
+    <button data-q="디디가 뭐야?" data-tq="q4" data-t="q4l">디디</button>
   </div>
   <form class="composer" id="composer" autocomplete="off">
     <button type="button" class="ic-btn plus" aria-label="더하기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -175,7 +175,7 @@
       <span class="eyebrow or">ONLY 33</span>
       <b>BEESKIT S1</b>
       <span data-t="hpSub">오렌지의 첫 번째 로봇</span>
-      <em data-t="hpBtn">구입 신청 ›</em>
+      <em data-t="hpBtn">자세히 보기 ›</em>
     </div>
   </button>
   <div class="chips" id="cats"></div>
@@ -240,6 +240,7 @@
 <div class="story" id="story" hidden><div class="story-bg" id="storyBg"></div><div class="story-bar" id="storyBar"></div><button class="ic-btn story-x" data-close-story aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="story-media"><video id="storyVid" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture></video><button class="story-nav prev" aria-label="이전"></button><button class="story-nav next" aria-label="다음"></button><button class="story-snd" id="storySnd" aria-label="소리"></button></div><article class="story-card" id="storyCard"></article></div>
 <div class="viz" id="viz" hidden><button class="ic-btn viz-x" id="vizX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><video id="vid" playsinline controls preload="none" poster="/assets/vposter.webp"></video></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/app.js?v=16"></script>
+<script src="/app.js?v=17"></script>
+<script src="/didi.js?v=1"></script>
 </body>
 </html>

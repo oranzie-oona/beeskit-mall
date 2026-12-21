@@ -398,3 +398,73 @@ html[lang=ja] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
 .mini .mini-x{width:30px;height:30px;margin-left:-4px;color:var(--mu)}
 .mini .mini-x svg{width:17px;height:17px}
 body.has-mini .shell{padding-bottom:calc(136px + var(--sb))}
+
+/* ===================== 디디(DiDi) AI 음성 비서 · Vol1 ===================== */
+.st-didi{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st-didi b{color:var(--or2)}
+.dd-fab{position:fixed;z-index:21;right:max(14px,calc(50% - 226px));bottom:calc(64px + var(--sb) + 14px);display:flex;align-items:center;gap:7px;height:48px;padding:0 16px 0 12px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--or2),var(--or) 60%,#d9640e);color:#1a0f08;font-family:inherit;box-shadow:0 12px 28px -10px rgba(255,138,42,.8),0 0 0 1px rgba(255,210,161,.35) inset;cursor:pointer}
+.dd-fab svg{width:20px;height:20px;fill:#1a0f08;animation:ddSpin 6s linear infinite}
+.dd-fab-t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.dd-fab-t b{font-size:15px;font-weight:900}
+.dd-fab-t small{font-size:10px;font-weight:700;opacity:.85;margin-top:2px}
+body.has-mini .dd-fab{bottom:calc(128px + var(--sb) + 14px)}
+body.dd-on .dd-fab,body.dd-cover .dd-fab{display:none}
+@keyframes ddSpin{to{transform:rotate(360deg)}}
+@keyframes ddB1{0%,100%{border-radius:46% 54% 52% 48%/50% 46% 54% 50%;transform:rotate(0)}50%{border-radius:54% 46% 48% 52%/46% 54% 46% 54%;transform:rotate(14deg)}}
+@keyframes ddB2{0%,100%{border-radius:52% 48% 46% 54%/48% 52% 50% 50%;transform:rotate(0) scale(1)}50%{border-radius:46% 54% 54% 46%/54% 46% 52% 48%;transform:rotate(-18deg) scale(1.04)}}
+@keyframes ddBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.06)}}
+@keyframes ddPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,42,.55)}50%{box-shadow:0 0 0 14px rgba(255,138,42,0)}}
+
+/* 큰 음성 화면 */
+.dd-voice{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:57;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 20px calc(28px + var(--sb));background:radial-gradient(120% 80% at 50% 38%,#2a1a10 0%,#160e09 60%,#0d0806 100%);color:var(--cream)}
+.dd-voice[hidden]{display:none}
+.dv-stage{position:relative;width:100%;max-width:340px;height:300px;display:grid;place-items:center}
+.dv-orb{position:relative;width:168px;height:168px;transition:transform .25s ease}
+.dv-orb i{position:absolute;inset:0;border-radius:46% 54% 52% 48%/50% 46% 54% 50%}
+.dv-orb i:nth-child(1){background:radial-gradient(circle at 35% 30%,#ffe3c2,#ffb366 50%,#ff8a2a 78%,#b8500c);animation:ddB1 7s ease-in-out infinite}
+.dv-orb i:nth-child(2){background:radial-gradient(circle at 65% 62%,rgba(255,210,161,.85),rgba(255,138,42,.35) 58%,transparent 72%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
+.dv-orb i:nth-child(3){inset:18%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);animation:ddB1 5s ease-in-out infinite reverse}
+.dv-orb::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,42,.42),transparent 70%);z-index:-1;animation:ddBreath 3s ease-in-out infinite}
+.dd-voice.thinking .dv-orb{animation:ddSpin 4s linear infinite}
+.dv-wave{position:absolute;left:0;right:0;bottom:6px;width:100%;height:100px}
+.dv-name{margin:0 0 2px;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--or2)}
+.dv-name span{font-weight:500;color:var(--mu)}
+.dv-state{margin:0;font-size:17px;font-weight:700;color:var(--cream)}
+.dv-text{margin:0;min-height:48px;max-width:330px;text-align:center;font-size:15px;line-height:1.6;color:var(--tx,#e9dccb)}
+.dv-ctl{display:flex;align-items:center;gap:28px;margin-top:18px}
+.dv-gap{width:52px}
+.dv-btn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,232,206,.08);color:var(--or3);border:1px solid rgba(255,232,206,.18);cursor:pointer}
+.dv-btn svg{width:22px;height:22px}
+.dv-btn svg path:first-child{fill:currentColor}
+.dv-btn.off .dv-sound{opacity:0}
+.dv-btn.off{color:var(--mu)}
+.dv-mute{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px}
+.dv-main{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:0;background:linear-gradient(135deg,var(--or2),var(--or) 60%,#d9640e);color:#1a0f08;box-shadow:0 14px 30px -10px rgba(255,138,42,.8);cursor:pointer}
+.dv-main svg{width:30px;height:30px;fill:#1a0f08}
+.dv-main svg path{stroke:#1a0f08}
+.dd-voice.listening .dv-main{animation:ddPulse 1.2s ease-in-out infinite}
+
+/* 작은 디디: 디디로 연 화면 위에서 음성 대화를 이어 갑니다 */
+.dd-mini{position:fixed;left:50%;bottom:calc(64px + var(--sb) + 10px);z-index:58;transform:translateX(-50%);width:min(456px,calc(100% - 24px));height:62px;display:flex;align-items:center;gap:6px;padding:0 8px 0 6px;border-radius:99px;background:rgba(36,24,16,.94);border:1px solid rgba(255,179,102,.35);box-shadow:0 16px 34px -12px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dd-mini[hidden]{display:none}
+body.has-mini .dd-mini{bottom:calc(128px + var(--sb) + 10px)}
+.dm-body{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:inherit;font-family:inherit;padding:0;cursor:pointer}
+.dm-orb{position:relative;flex:none;width:44px;height:44px;transition:transform .2s ease}
+.dm-orb i{position:absolute;inset:0;border-radius:46% 54% 52% 48%/50% 46% 54% 50%}
+.dm-orb i:nth-child(1){background:radial-gradient(circle at 35% 30%,#ffe3c2,#ffb366 50%,#ff8a2a 78%,#b8500c);animation:ddB1 7s ease-in-out infinite}
+.dm-orb i:nth-child(2){background:radial-gradient(circle at 65% 60%,rgba(255,210,161,.85),rgba(255,138,42,.35) 60%,transparent 72%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
+.dd-mini.thinking .dm-orb{animation:ddSpin 4s linear infinite}
+.dm-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dm-txt b{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--or2)}
+.dm-txt span{font-size:12.5px;line-height:1.25;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-wave{flex:none;width:72px;height:26px}
+.dm-btn{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,232,206,.08);color:var(--or3);border:1px solid rgba(255,232,206,.18);cursor:pointer}
+.dm-btn svg{width:18px;height:18px}
+.dm-btn svg rect{fill:currentColor}
+.dd-mini.listening #dmMic{background:linear-gradient(135deg,var(--or2),var(--or) 60%,#d9640e);color:#1a0f08;border:0;animation:ddPulse 1.2s ease-in-out infinite}
+/* 작은 디디가 아래를 가리지 않도록 */
+body.dd-mini-on .shell{padding-bottom:calc(144px + var(--sb))}
+body.dd-mini-on.has-mini .shell{padding-bottom:calc(208px + var(--sb))}
+body.dd-mini-on .room .composer{padding-bottom:calc(80px + var(--sb))}
+body.dd-mini-on .sheet-card{padding-bottom:calc(96px + var(--sb))}
+body.dd-mini-on .story-card{margin-bottom:calc(90px + var(--sb))}

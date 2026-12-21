@@ -410,8 +410,8 @@ body.has-mini .shell{padding-bottom:calc(136px + var(--sb))}
 body.has-mini .dd-fab{bottom:calc(128px + var(--sb) + 14px)}
 body.dd-on .dd-fab,body.dd-cover .dd-fab{display:none}
 @keyframes ddSpin{to{transform:rotate(360deg)}}
-@keyframes ddB1{0%,100%{border-radius:46% 54% 52% 48%/50% 46% 54% 50%;transform:rotate(0)}50%{border-radius:54% 46% 48% 52%/46% 54% 46% 54%;transform:rotate(14deg)}}
-@keyframes ddB2{0%,100%{border-radius:52% 48% 46% 54%/48% 52% 50% 50%;transform:rotate(0) scale(1)}50%{border-radius:46% 54% 54% 46%/54% 46% 52% 48%;transform:rotate(-18deg) scale(1.04)}}
+@keyframes ddB1{0%,100%{border-radius:46% 54% 52% 48%/50% 46% 54% 50%;transform:rotate(0)}50%{border-radius:56% 44% 42% 58%/44% 58% 42% 56%;transform:rotate(180deg)}}
+@keyframes ddB2{0%,100%{border-radius:52% 48% 44% 56%/46% 52% 48% 54%;transform:rotate(0) scale(1)}50%{border-radius:40% 60% 58% 42%/58% 40% 60% 42%;transform:rotate(-160deg) scale(1.06)}}
 @keyframes ddBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.06)}}
 @keyframes ddPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,42,.55)}50%{box-shadow:0 0 0 14px rgba(255,138,42,0)}}
 
@@ -419,12 +419,14 @@ body.dd-on .dd-fab,body.dd-cover .dd-fab{display:none}
 .dd-voice{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:57;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 20px calc(28px + var(--sb));background:radial-gradient(120% 80% at 50% 38%,#2a1a10 0%,#160e09 60%,#0d0806 100%);color:var(--cream)}
 .dd-voice[hidden]{display:none}
 .dv-stage{position:relative;width:100%;max-width:340px;height:300px;display:grid;place-items:center}
-.dv-orb{position:relative;width:168px;height:168px;transition:transform .25s ease}
+.dv-orb{position:relative;width:168px;height:168px;will-change:transform}
 .dv-orb i{position:absolute;inset:0;border-radius:46% 54% 52% 48%/50% 46% 54% 50%}
-.dv-orb i:nth-child(1){background:radial-gradient(circle at 35% 30%,#ffe3c2,#ffb366 50%,#ff8a2a 78%,#b8500c);animation:ddB1 7s ease-in-out infinite}
-.dv-orb i:nth-child(2){background:radial-gradient(circle at 65% 62%,rgba(255,210,161,.85),rgba(255,138,42,.35) 58%,transparent 72%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
-.dv-orb i:nth-child(3){inset:18%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);animation:ddB1 5s ease-in-out infinite reverse}
+.dv-orb i:nth-child(1){filter:blur(1px);background:radial-gradient(circle at 35% 30%,#ffe3c2,#ffb366 50%,#ff8a2a 78%,#b8500c);animation:ddB1 7s ease-in-out infinite}
+.dv-orb i:nth-child(2){background:radial-gradient(circle closest-side at 58% 57%,rgba(255,214,168,.8),rgba(255,176,98,.4) 50%,rgba(255,160,70,0) 98%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
+.dv-orb i:nth-child(3){inset:8%;background:radial-gradient(circle closest-side at 45% 43%,rgba(255,255,255,.72),rgba(255,250,242,.4) 38%,rgba(255,245,230,.12) 70%,rgba(255,240,220,0) 100%);animation:ddB1 5s ease-in-out infinite reverse}
 .dv-orb::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,42,.42),transparent 70%);z-index:-1;animation:ddBreath 3s ease-in-out infinite}
+/* 구체 속 왕관: 안쪽에서 비치는 빛처럼, 가장자리를 풀고(페더) 바깥으로 갈수록 사라지게. 진하기는 didi.js의 CROWN 값 */
+.dv-crown{position:absolute;left:50%;top:50%;width:56%;height:56%;transform:translate(-50%,-50%);opacity:.5;fill:#fff;filter:blur(3px);-webkit-mask:radial-gradient(circle closest-side,#000 35%,transparent 98%);mask:radial-gradient(circle closest-side,#000 35%,transparent 98%);pointer-events:none;will-change:transform,opacity}
 .dd-voice.thinking .dv-orb{animation:ddSpin 4s linear infinite}
 .dv-wave{position:absolute;left:0;right:0;bottom:6px;width:100%;height:100px}
 .dv-name{margin:0 0 2px;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--or2)}
@@ -449,10 +451,10 @@ body.dd-on .dd-fab,body.dd-cover .dd-fab{display:none}
 .dd-mini[hidden]{display:none}
 body.has-mini .dd-mini{bottom:calc(128px + var(--sb) + 10px)}
 .dm-body{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:inherit;font-family:inherit;padding:0;cursor:pointer}
-.dm-orb{position:relative;flex:none;width:44px;height:44px;transition:transform .2s ease}
+.dm-orb{position:relative;flex:none;width:44px;height:44px;will-change:transform}
 .dm-orb i{position:absolute;inset:0;border-radius:46% 54% 52% 48%/50% 46% 54% 50%}
 .dm-orb i:nth-child(1){background:radial-gradient(circle at 35% 30%,#ffe3c2,#ffb366 50%,#ff8a2a 78%,#b8500c);animation:ddB1 7s ease-in-out infinite}
-.dm-orb i:nth-child(2){background:radial-gradient(circle at 65% 60%,rgba(255,210,161,.85),rgba(255,138,42,.35) 60%,transparent 72%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
+.dm-orb i:nth-child(2){background:radial-gradient(circle closest-side at 58% 57%,rgba(255,236,212,.9),rgba(255,190,120,.4) 50%,rgba(255,160,70,0) 98%);animation:ddB2 9s ease-in-out infinite;opacity:.9}
 .dd-mini.thinking .dm-orb{animation:ddSpin 4s linear infinite}
 .dm-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .dm-txt b{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--or2)}

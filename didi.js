@@ -1,4 +1,4 @@
-/* BEESKIT 메신저몰 · 디디(DiDi) AI 음성 비서 · Vol1
+/* BEESKIT 메신저몰 · 디디(DiDi) AI 음성 비서 · Vol3 (구체: 왕관 · 골드 구체의 움직임 · 말할 때 눌렸다 펴짐)
  * 브랜드톡 2.0 디디(bt2-1.9.3)의 최신 규칙을 그대로 옮겼습니다.
  *  - 말이 없어도 2분 동안 계속 듣기(인식 실패·오류·화면 이동과 상관없이 지킴이가 다시 듣기를 붙임)
  *  - 소리는 "읽어줘·말해줘·들려줘"처럼 직접 부탁할 때만 냄. 그 밖에는 글로만 보여 줌
@@ -380,14 +380,14 @@
     '</div>' +
     '<div class="dd-voice" id="ddVoice" hidden aria-live="polite">' +
       '<button type="button" class="dv-btn dv-mute" id="dvMute" aria-label="' + t('mute') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dv-sound" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
-      '<div class="dv-stage"><div class="dv-orb" id="dvOrb"><i></i><i></i><i></i></div><canvas class="dv-wave" id="dvWave" width="680" height="200"></canvas></div>' +
+      '<div class="dv-stage"><div class="dv-orb" id="dvOrb"><i></i><i></i><i></i><svg class="dv-crown" id="dvCrown" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V8l4.5 4L12 6l3.5 6L20 8v9z"/></svg></div><canvas class="dv-wave" id="dvWave" width="680" height="200"></canvas></div>' +
       '<p class="dv-name">' + t('name') + (LANG === 'en' ? '' : ' DiDi') + ' <span>· ' + t('sub') + '</span></p>' +
       '<p class="dv-state" id="dvState"></p><p class="dv-text" id="dvText"></p>' +
       '<div class="dv-ctl"><span class="dv-gap"></span><button type="button" class="dv-main" id="dvMain" aria-label="' + t('talk') + '">' + ICON_MIC + '</button><button type="button" class="dv-btn" id="dvClose" aria-label="' + t('close') + '">' + ICON_X + '</button></div>' +
     '</div>';
   while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
 
-  var vo = $('ddVoice'), voState = $('dvState'), voText = $('dvText'), voOrb = $('dvOrb'), cv = $('dvWave');
+  var vo = $('ddVoice'), voState = $('dvState'), voText = $('dvText'), voOrb = $('dvOrb'), cv = $('dvWave'), crown = $('dvCrown');
   var vMini = $('ddMini'), vmState = $('dmState'), vmOrb = $('dmOrb'), vmWave = $('dmWave');
 
   /* ---------- 음성 (브라우저 음성 인식 + 기기 목소리 · 추가 비용 없음) ---------- */
@@ -451,12 +451,34 @@
       ctx.stroke();
     }
   }
+  /* 구체가 꾹 눌렸다 펴지는 반응: 파형을 출렁이게 하는 신호(말이 글자로 잡힘 · 읽는 단어가 넘어감)를 함께 받습니다.
+     마이크를 따로 쓰지 않으므로 음성 인식에 영향이 없습니다. */
+  var CROWN = 0.5; // 왕관 빛의 세기(권장 0.4~0.6)
+  var CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var sq = 0, sqV = 0, sqAt = 0, lastTm = 0;
+  function press(power) {
+    var now = Date.now();
+    if (CALM || now - sqAt < 220) return; // 글자가 연달아 잡혀도 떨리지 않게
+    sqAt = now; sqV += power;
+  }
+  function spring(tm) {
+    var dt = Math.min(0.034, lastTm ? (tm - lastTm) / 1000 : 0.016); lastTm = tm;
+    for (var i = 0; i < 2; i++) { sqV += (-170 * sq - 11 * sqV) * dt / 2; sq += sqV * dt / 2; }
+    sq = Math.max(-0.14, Math.min(0.16, sq));
+  }
+  function orbShape(s) { return 'scale(' + (s * (1 + sq * 0.75)).toFixed(3) + ',' + (s * (1 - sq)).toFixed(3) + ')'; }
   function wave(tm) {
     if (!voOn) { raf = null; return; }
-    level += (target - level) * 0.08;
+    level += (target - level) * 0.08; spring(tm);
     if (voMode === 'speaking' || voMode === 'listening') target = Math.max(target * 0.985, voMode === 'speaking' ? 0.55 : 0.4);
-    if (mini) { drawWave(vmWave, tm, 0.46, 3); vmOrb.style.transform = 'scale(' + (0.9 + level * 0.25).toFixed(3) + ')'; }
-    else { drawWave(cv, tm, 0.42, 6); voOrb.style.transform = 'scale(' + (0.94 + level * 0.22).toFixed(3) + ')'; }
+    if (mini) { drawWave(vmWave, tm, 0.46, 3); vmOrb.style.transform = orbShape(0.9 + level * 0.25); }
+    else {
+      drawWave(cv, tm, 0.42, 6); voOrb.style.transform = orbShape(0.94 + level * 0.22);
+      // 왕관은 돌지 않고 바로 선 채로, 구체를 따라 살짝 떠다니며 상태에 따라 진하기가 바뀝니다
+      var fx = CALM ? 0 : Math.sin(tm / 1900) * 4, fy = CALM ? 0 : Math.cos(tm / 2300) * 5, tilt = CALM ? 0 : Math.sin(tm / 2700) * 3;
+      crown.style.opacity = (CROWN * (0.75 + level * 0.75)).toFixed(3);
+      crown.style.transform = 'translate(calc(-50% + ' + fx.toFixed(1) + 'px),calc(-50% + ' + fy.toFixed(1) + 'px)) rotate(' + tilt.toFixed(1) + 'deg) scale(' + (0.96 + level * 0.1).toFixed(3) + ')';
+    }
     raf = requestAnimationFrame(wave);
   }
 
@@ -478,7 +500,7 @@
           var u = new SpeechSynthesisUtterance(parts[i++]);
           u.lang = SPEECH; if (ttsVoice) u.voice = ttsVoice;
           u.rate = 0.96; u.pitch = 1.0;
-          u.onboundary = function () { target = 0.95; };
+          u.onboundary = function () { target = 0.95; press(1.5); };
           u.onend = function () { if (localRun !== my) { finish(); return; } setTimeout(next, 140); };
           u.onerror = function () { finish(); };
           setMode('speaking');
@@ -516,6 +538,7 @@
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript; else inter += ev.results[i][0].transcript;
       }
+      if (finalText + inter !== voText.textContent) press(2.4);
       voText.textContent = finalText + inter; target = 0.9; got = true;
       if (mini) vmState.textContent = finalText + inter;
     };
